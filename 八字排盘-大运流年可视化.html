@@ -68,7 +68,7 @@ h2{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:700;margin:0;let
 
 /* ── segmented / fields ── */
 .seg{display:inline-flex;background:#f0ebe0;border-radius:9px;padding:3px;gap:2px}
-.seg-b{border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:7px;font-size:12.5px;font-weight:600;min-height:32px;transition:.18s}
+.seg-b{border:0;background:transparent;color:var(--muted);padding:6px 13px;border-radius:7px;font-size:17px;font-weight:600;min-height:36px;line-height:1.35;transition:.18s}
 .seg-b.on{background:var(--ink);color:#fff}
 .input-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .fields{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
@@ -78,7 +78,7 @@ h2{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:700;margin:0;let
 input[type=date],input[type=time],input[type=number],select{width:100%;min-width:0;height:42px;
   border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 10px;font-size:16px;outline:none;
   transition:border-color .15s,box-shadow .15s}
-input.zh{text-align:center;font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700;letter-spacing:.06em;padding:0}
+input.zh{text-align:center;font-family:"Noto Serif SC",serif;font-size:17px;font-weight:600;letter-spacing:.04em;padding:0 0 0 .04em}
 input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(178,138,69,.14)}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238b8377' stroke-width='1.5'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 10px center;padding-right:26px}
@@ -92,10 +92,10 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 
 /* ── date button & calendar modal ── */
 .date-btn{width:100%;min-width:0;height:42px;border:1px solid var(--line);border-radius:9px;background:#fff;
-  display:flex;align-items:center;gap:6px;padding:0 9px;font-size:16px;font-weight:400;color:var(--ink);text-align:left;
+  display:flex;align-items:center;gap:6px;padding:0 9px;font-size:17px;font-weight:500;color:var(--ink);text-align:left;
   transition:border-color .15s,box-shadow .15s;cursor:pointer}
 .date-btn:active{transform:scale(.995)}
-.date-btn svg{width:15px;height:15px;color:var(--red);flex:none}
+.date-btn svg{width:17px;height:17px;color:var(--red);flex:none}
 .date-btn .date-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .date-btn .date-ar{font-style:normal;color:var(--muted);font-size:10px;flex:none}
 .date-btn:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(178,138,69,.14)}
@@ -515,6 +515,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
   .fields{grid-template-columns:1.35fr 1fr}
   .person .fields.birth{grid-template-columns:1.35fr 1fr}
   .date-btn{padding:0 8px;gap:5px}
+  .seg-b{padding:6px 11px}
   .cal-d{height:41px;font-size:14.5px}
   .px-grid{grid-template-columns:34px repeat(4,1fr);font-size:12px}
   .px-l{padding:8px 1px;font-size:11px}
