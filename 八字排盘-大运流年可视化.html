@@ -92,7 +92,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 
 /* ── date button & calendar modal ── */
 .date-btn{width:100%;min-width:0;height:42px;border:1px solid var(--line);border-radius:9px;background:#fff;
-  display:flex;align-items:center;gap:7px;padding:0 10px;font-size:13px;font-weight:600;color:var(--ink);text-align:left;
+  display:flex;align-items:center;gap:6px;padding:0 9px;font-size:16px;font-weight:400;color:var(--ink);text-align:left;
   transition:border-color .15s,box-shadow .15s;cursor:pointer}
 .date-btn:active{transform:scale(.995)}
 .date-btn svg{width:15px;height:15px;color:var(--red);flex:none}
@@ -101,19 +101,25 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .date-btn:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(178,138,69,.14)}
 .cal-mask{position:fixed;inset:0;z-index:130;background:rgba(38,35,31,.38);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .cal-mask.on{opacity:1;visibility:visible}
-.cal{position:fixed;z-index:140;left:50%;top:50%;width:min(346px,calc(100vw - 22px));max-height:calc(100vh - 24px);overflow:auto;
-  transform:translate(-50%,-48%) scale(.98);opacity:0;visibility:hidden;background:var(--paper);border-radius:18px;
+.cal{position:fixed;z-index:140;left:50%;top:50%;width:min(346px,calc(100vw - 22px));max-height:calc(100vh - 24px);overflow:hidden;
+  display:flex;flex-direction:column;transform:translate(-50%,-48%) scale(.98);opacity:0;visibility:hidden;background:var(--paper);border-radius:18px;
   border:1px solid var(--line);box-shadow:0 22px 60px rgba(0,0,0,.24);
   transition:transform .2s cubic-bezier(.22,.8,.3,1),opacity .2s,visibility .2s}
 .cal.on{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible}
-.cal-top{background:linear-gradient(135deg,#a63d2f,#8f3326);color:#fff;padding:13px 16px 12px}
+.cal-top{background:linear-gradient(135deg,#a63d2f,#8f3326);color:#fff;padding:13px 16px 12px;flex:none}
 .cal-top b{display:block;font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:.02em}
 .cal-top span{display:block;font-size:11.5px;opacity:.88;margin-top:3px}
-.cal-head{display:flex;align-items:center;gap:6px;padding:10px 12px 4px}
+.cal-head{display:flex;align-items:center;gap:6px;padding:10px 12px 4px;flex:none}
 .cal-nav{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;line-height:1;flex:none;padding:0 0 2px}
 .cal-nav:active{background:#f7f2e8}
-.cal-sel{flex:1;display:flex;justify-content:center;gap:6px;min-width:0}
-.cal-sel select{width:auto;height:34px;font-size:13px;font-weight:700;border-radius:9px;padding:0 22px 0 9px;background-color:#fff;background-position:right 7px center}
+.cal-mid{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:34px}
+.cal-ym{border:1px solid var(--line);background:#fff;border-radius:9px;height:34px;padding:0 9px;font-size:13.5px;font-weight:700;color:var(--ink);
+  display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.cal-ym:active{background:#f7f2e8}
+.cal-viewtag{font-size:12px;color:var(--muted)}
+.cal-viewtitle{font-size:13.5px;font-weight:700}
+.cal-body{flex:1;min-height:304px;overflow:hidden;display:flex;flex-direction:column}
+#calDayView[hidden],.cal-months[hidden],.cal-years[hidden]{display:none}
 .cal-week{display:grid;grid-template-columns:repeat(7,1fr);padding:6px 10px 2px;text-align:center;font-size:11px;color:var(--muted)}
 .cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px 10px 8px}
 .cal-d{height:38px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-size:13.5px;font-variant-numeric:tabular-nums;
@@ -122,7 +128,16 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .cal-d.today{box-shadow:inset 0 0 0 1.5px var(--gold);font-weight:700}
 .cal-d.sel{background:var(--red);color:#fff;font-weight:700;box-shadow:none}
 .cal-d:not(.sel):active{background:#f2ebde}
-.cal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px dashed var(--line)}
+.cal-months{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 14px 14px}
+.cal-m{height:54px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:14px;font-weight:600}
+.cal-m:active{background:#f7f2e8}
+.cal-m.sel{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.cal-years{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px 12px 12px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  height:304px;align-content:start;overscroll-behavior:contain}
+.cal-y{height:40px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
+.cal-y:active{background:#f7f2e8}
+.cal-y.sel{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.cal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px dashed var(--line);flex:none}
 .cal-foot button{border:0;background:transparent;color:var(--red);font-size:13px;font-weight:600;padding:8px 10px;border-radius:9px}
 .cal-foot button:active{background:#f6efe2}
 .cal-hint{font-size:10.5px;color:var(--muted);text-align:center;flex:1}
@@ -172,14 +187,33 @@ body.cal-open{overflow:hidden}
   font-size:10.5px;color:var(--muted);border-top:1px solid var(--line)}
 .p-foot span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pillars-extra{margin-top:8px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}
-.px-grid{display:grid;grid-template-columns:40px repeat(4,1fr);font-size:11.5px}
-.px-l{background:#faf7f1;color:var(--muted);font-weight:600;padding:7px 3px;border-top:1px dashed var(--line);
+.px-grid{display:grid;grid-template-columns:48px repeat(4,1fr);font-size:13px}
+.px-l{background:#faf7f1;color:#7a7368;font-weight:700;font-size:12px;padding:9px 3px;border-top:1px dashed var(--line);
   display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
-.px-v{padding:7px 4px;border-top:1px dashed var(--line);text-align:center;line-height:1.55;color:#4a463f;
+.px-v{padding:9px 5px;border-top:1px dashed var(--line);text-align:center;line-height:1.65;color:#3f3a33;
   min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .px-v.day{background:#fff8f4;color:var(--red);font-weight:600}
 .px-grid>div:nth-child(-n+5){border-top:0}
-.px-v .pstar{display:block;font-size:0.92em;line-height:1.6}
+.px-ny{display:inline-block;padding:1px 7px;border-radius:6px;font-weight:700;line-height:1.55;font-size:0.96em}
+.px-ny.el-木{color:#2f6b52;background:#e9f3ee}
+.px-ny.el-火{color:#a8402d;background:#fbece7}
+.px-ny.el-土{color:#85631e;background:#f7efda}
+.px-ny.el-金{color:#555c66;background:#eef0f3}
+.px-ny.el-水{color:#2d5e88;background:#e7f0f8}
+.cs-strong{color:#2f6a4e;font-weight:700}
+.cs-mid{color:#8d6b28;font-weight:600}
+.cs-weak{color:#9a6a60;font-weight:500}
+.px-kong{color:#9a9285}
+.px-v .pstar{display:block;font-size:0.96em;line-height:1.7;font-weight:500}
+.pstar.st-good{color:#2f6a4e}
+.pstar.st-neutral{color:#2d5e88}
+.pstar.st-stern{color:#9b4a38}
+.px-legend{display:flex;flex-wrap:wrap;gap:5px 14px;padding:8px 11px;border-top:1px dashed var(--line);background:#fcfaf5;
+  font-size:10.5px;color:var(--muted);line-height:1.65}
+.px-legend .lg-grp{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.px-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none;margin-left:2px}
+.lg-wood{background:#3f7f63}.lg-fire{background:#c45b3e}.lg-earth{background:#b18943}.lg-metal{background:#7d8490}.lg-water{background:#3e6f9e}
+.lg-strong{background:#2f6a4e}.lg-mid{background:#b18943}.lg-weak{background:#9a6a60}.lg-stern{background:#9b4a38}
 .el{display:inline-block;width:15px;height:15px;line-height:15px;border-radius:4px;color:#fff;font-size:10px;text-align:center;margin-right:3px;vertical-align:1px}
 .m-木{background:#3f7f63}.m-火{background:#c45b3e}.m-土{background:#b18943}.m-金{background:#7d8490}.m-水{background:#3e6f9e}
 
@@ -469,11 +503,14 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
   .dim-row{grid-template-columns:74px 1fr 40px;font-size:11px;gap:5px}
   .fields{grid-template-columns:1.3fr 1fr}
   .person .fields.birth{grid-template-columns:1fr 1fr}
-  .date-btn{font-size:12.5px;padding:0 8px;gap:5px}
-  .cal-d{height:42px;font-size:14.5px}
-  .px-grid{grid-template-columns:30px repeat(4,1fr);font-size:10px}
-  .px-l{padding:6px 1px;font-size:9.5px}
-  .px-v{padding:6px 2px;line-height:1.5}
+  .date-btn{padding:0 8px;gap:5px}
+  .cal-d{height:41px;font-size:14.5px}
+  .px-grid{grid-template-columns:34px repeat(4,1fr);font-size:12px}
+  .px-l{padding:8px 1px;font-size:11px}
+  .px-v{padding:8px 2px;line-height:1.6}
+  .px-ny{padding:1px 5px;font-size:0.95em}
+  .px-v .pstar{font-size:0.95em;line-height:1.65}
+  .px-legend{font-size:10px;gap:4px 10px;padding:7px 8px}
   .cg{grid-template-columns:1fr;gap:11px}
   .cg-weight{font-size:27px}
   .cg-poem{font-size:15px;line-height:1.95}
@@ -664,17 +701,20 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
   <div class="cal-top"><b id="calBig">2000年01月</b><span id="calSub">点日期即选中</span></div>
   <div class="cal-head">
     <button class="cal-nav" id="calPrev" type="button" aria-label="上个月">‹</button>
-    <div class="cal-sel">
-      <select id="calYear" aria-label="年份"></select>
-      <select id="calMonth" aria-label="月份"></select>
-    </div>
+    <div class="cal-mid" id="calMid"></div>
     <button class="cal-nav" id="calNext" type="button" aria-label="下个月">›</button>
   </div>
-  <div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
-  <div class="cal-days" id="calDays"></div>
+  <div class="cal-body">
+    <div id="calDayView">
+      <div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+      <div class="cal-days" id="calDays"></div>
+    </div>
+    <div class="cal-months" id="calMonths" hidden></div>
+    <div class="cal-years" id="calYears" hidden></div>
+  </div>
   <div class="cal-foot">
     <button id="calToday" type="button">今天</button>
-    <span class="cal-hint">可直接选年份 / 月份</span>
+    <span class="cal-hint">点上方 年 / 月 可退一级选择</span>
     <button id="calCancel" type="button">取消</button>
   </div>
 </div>
@@ -1173,17 +1213,29 @@ function pillarStars(i,ps){
   if(i===2&&['庚辰','庚戌','壬辰','戊戌'].indexOf(p.gan+p.zhi)>=0)add('魁罡');
   return out;
 }
+const STAR_TONE={'天乙贵人':'good','文昌':'good','金舆':'good','国印贵人':'good','天德贵人':'good','月德贵人':'good','将星':'good','禄神':'good','桃花':'neutral','驿马':'neutral','华盖':'neutral','羊刃':'stern','劫煞':'stern','亡神':'stern','魁罡':'stern'};
+function csTone(v){return ['长生','冠带','临官','帝旺'].indexOf(v)>=0?'strong':(['沐浴','衰','胎','养'].indexOf(v)>=0?'mid':(v&&v!=='—'?'weak':''));}
 function renderPillarsExtra(ps,an){
   const box=$('pillarsExtra'); if(!box)return;
+  const ny=v=>'<span class="px-ny el-'+v.slice(-1)+'">'+v+'</span>';
+  const cs=v=>{const t=csTone(v);return t?'<span class="cs-'+t+'">'+v+'</span>':v;};
   const rows=[
-    ['纳音',ps.map(p=>NAYIN[Math.floor(p.idx/2)])],
-    ['星运',ps.map(p=>changSheng(an.dgan,p.zhi))],
-    ['自坐',ps.map(p=>changSheng(p.gan,p.zhi))],
-    ['空亡',ps.map(p=>kongwang(p).join(''))],
-    ['神煞',ps.map((p,i)=>{const a=pillarStars(i,ps);return a.length?a.map(x=>'<span class="pstar">'+x+'</span>').join(''):'—';})]
+    ['纳音',ps.map(p=>ny(NAYIN[Math.floor(p.idx/2)]))],
+    ['星运',ps.map(p=>cs(changSheng(an.dgan,p.zhi)))],
+    ['自坐',ps.map(p=>cs(changSheng(p.gan,p.zhi)))],
+    ['空亡',ps.map(p=>'<span class="px-kong">'+kongwang(p).join('')+'</span>')],
+    ['神煞',ps.map((p,i)=>{
+      const a=pillarStars(i,ps);
+      return a.length?a.map(x=>'<span class="pstar st-'+(STAR_TONE[x]||'neutral')+'">'+x+'</span>').join(''):'<span class="px-kong">—</span>';
+    })]
   ];
+  const legend='<div class="px-legend">'+
+    '<span class="lg-grp">纳音五行：<i class="lg-wood"></i>木 <i class="lg-fire"></i>火 <i class="lg-earth"></i>土 <i class="lg-metal"></i>金 <i class="lg-water"></i>水</span>'+
+    '<span class="lg-grp">旺衰：<i class="lg-strong"></i>旺（长生·冠带·临官·帝旺） <i class="lg-mid"></i>平（沐浴·衰·胎·养） <i class="lg-weak"></i>弱（病·死·墓·绝）</span>'+
+    '<span class="lg-grp">神煞：<i class="lg-strong"></i>吉神 <i class="lg-water"></i>中性 <i class="lg-stern"></i>刚煞</span>'+
+    '</div>';
   box.innerHTML='<div class="px-grid">'+rows.map(r=>'<div class="px-l">'+r[0]+'</div>'+
-    r[1].map((v,i)=>'<div class="px-v'+(i===2?' day':'')+'">'+v+'</div>').join('')).join('')+'</div>';
+    r[1].map((v,i)=>'<div class="px-v'+(i===2?' day':'')+'">'+v+'</div>').join('')).join('')+'</div>'+legend;
 }
 function renderPillars(){
   const {ps,an}=state,caps=['年','月','日','时'];
@@ -2276,7 +2328,7 @@ function cityOptions(prov){
   return arr.map((c,i)=>'<option value="'+c[0]+'"'+(i===0?' selected':'')+'>'+c[0]+'</option>').join('');
 }
 /* ── 日期选择：日历弹层（可直接选年份/月份），时间仍是独立输入 ── */
-let calTarget=null,calY=2000,calM=1;
+let calTarget=null,calY=2000,calM=1,calView='day';
 function initPickers(){
   document.querySelectorAll('input[type=date]').forEach(inp=>{
     if(inp.dataset.picked)return; inp.dataset.picked='1';
@@ -2293,15 +2345,15 @@ function initPickers(){
     };
     btn._sync();
   });
-  const ys=$('calYear'),ms=$('calMonth');
-  if(ys&&!ys.dataset.init){
-    ys.dataset.init='1';
-    ys.innerHTML=Array.from({length:201},(_,i)=>1900+i).map(y=>'<option value="'+y+'">'+y+'年</option>').join('');
-    ms.innerHTML=Array.from({length:12},(_,i)=>i+1).map(m=>'<option value="'+m+'">'+m+'月</option>').join('');
-    ys.onchange=()=>{calY=+ys.value;renderCal();};
-    ms.onchange=()=>{calM=+ms.value;renderCal();};
-    $('calPrev').onclick=()=>shiftCal(-1);
-    $('calNext').onclick=()=>shiftCal(1);
+  const mid=$('calMid');
+  if(mid&&!mid.dataset.init){
+    mid.dataset.init='1';
+    $('calPrev').onclick=calPrevNext.bind(null,-1);
+    $('calNext').onclick=calPrevNext.bind(null,1);
+    mid.onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
+      if(act==='year'){calView='year';renderCal();}else if(act==='month'){calView='month';renderCal();}else if(act==='day'){calView='day';renderCal();}};
+    $('calMonths').onclick=e=>{const b=e.target.closest('.cal-m');if(!b)return;calM=+b.dataset.m;calView='day';renderCal();};
+    $('calYears').onclick=e=>{const b=e.target.closest('.cal-y');if(!b)return;calY=+b.dataset.y;calView='month';renderCal();};
     $('calToday').onclick=()=>{const t=new Date();pickCal(t.getFullYear(),t.getMonth()+1,t.getDate());};
     $('calCancel').onclick=closeCal;
     $('calMask').onclick=closeCal;
@@ -2315,7 +2367,7 @@ function openCal(inp){
   const v=(inp.value||'').split('-').map(Number);
   if(v.length===3&&v[0]>=1900&&v[0]<=2100){calY=v[0];calM=v[1];}
   else{const t=new Date();calY=t.getFullYear();calM=t.getMonth()+1;}
-  renderCal();
+  calView='day';renderCal();
   $('cal').classList.add('on');$('calMask').classList.add('on');
   $('cal').setAttribute('aria-hidden','false');document.body.classList.add('cal-open');
 }
@@ -2329,6 +2381,10 @@ function shiftCal(d){
   if(y<1900||y>2100)return;
   calY=y;calM=m;renderCal();
 }
+function calPrevNext(d){
+  if(calView==='day'){shiftCal(d);return;}
+  if(d<0){calView='day';renderCal();}
+}
 function pickCal(y,m,d){
   if(!calTarget)return;
   const inp=calTarget;
@@ -2337,14 +2393,38 @@ function pickCal(y,m,d){
   inp.dispatchEvent(new Event('change',{bubbles:true}));
 }
 function renderCal(){
-  const ys=$('calYear'),ms=$('calMonth'),ds=$('calDays');if(!ys||!ds)return;
-  ys.value=String(calY);ms.value=String(calM);
+  const mid=$('calMid');if(!mid)return;
   const sel=(calTarget&&calTarget.value||'').split('-').map(Number);
   const hasSel=sel.length===3&&sel[0]>=1900&&sel[1]>=1&&sel[2]>=1;
+  $('calDayView').hidden=calView!=='day';
+  $('calMonths').hidden=calView!=='month';
+  $('calYears').hidden=calView!=='year';
+  $('calNext').style.visibility=calView==='day'?'visible':'hidden';
+  $('calPrev').setAttribute('aria-label',calView==='day'?'上个月':'返回日期');
+  if(calView==='day'){
+    mid.innerHTML='<button type="button" class="cal-ym" data-act="year" aria-label="选择年份">'+calY+'年 ▾</button>'+
+      '<button type="button" class="cal-ym" data-act="month" aria-label="选择月份">'+String(calM).padStart(2,'0')+'月 ▾</button>';
+  }else if(calView==='month'){
+    mid.innerHTML='<button type="button" class="cal-ym" data-act="year" aria-label="选择年份">'+calY+'年 ▾</button><span class="cal-viewtag">选择月份</span>';
+  }else{
+    mid.innerHTML='<span class="cal-viewtitle">选择年份</span>';
+  }
+  $('calBig').textContent=calView==='year'?'选择年份':(calY+'年'+String(calM).padStart(2,'0')+'月');
+  $('calSub').textContent=calView==='year'?'点年份，再选月份':(calView==='month'?'点月份回到日期':(hasSel?('已选 '+sel[0]+'年'+String(sel[1]).padStart(2,'0')+'月'+String(sel[2]).padStart(2,'0')+'日 · 周'+'日一二三四五六'[new Date(sel[0],sel[1]-1,sel[2]).getDay()]):'点日期即选中'));
+  const yb=$('calYears');let yh='';
+  for(let y=1900;y<=2100;y++)yh+='<button type="button" class="cal-y'+(y===calY?' sel':'')+'" data-y="'+y+'"'+(y===calY?' aria-pressed="true"':'')+'>'+y+'</button>';
+  yb.innerHTML=yh;
+  if(calView==='year'){const act=yb.querySelector('.cal-y.sel');if(act)yb.scrollTop=Math.max(0,act.offsetTop-yb.clientHeight/2+act.clientHeight/2);}
+  const mb=$('calMonths');let mh='';
+  for(let m=1;m<=12;m++){
+    const cur=hasSel&&sel[0]===calY?sel[1]===m:m===calM;
+    mh+='<button type="button" class="cal-m'+(cur?' sel':'')+'" data-m="'+m+'"'+(cur?' aria-pressed="true"':'')+'>'+m+'月</button>';
+  }
+  mb.innerHTML=mh;
   const first=new Date(calY,calM-1,1),start=(first.getDay()+6)%7;
   const days=new Date(calY,calM,0).getDate(),prevDays=new Date(calY,calM-1,0).getDate();
   const now=new Date(),ty=now.getFullYear(),tm=now.getMonth()+1,td=now.getDate();
-  let html='';
+  let dh='';
   for(let i=0;i<42;i++){
     const d=i-start+1;let yy=calY,mm=calM,dd=d,out=false;
     if(d<1){mm=calM-1;if(mm<1){mm=12;yy--;}dd=prevDays+d;out=true;}
@@ -2352,13 +2432,11 @@ function renderCal(){
     const isSel=hasSel&&sel[0]===yy&&sel[1]===mm&&sel[2]===dd;
     const isToday=yy===ty&&mm===tm&&dd===td;
     const ok=yy>=1900&&yy<=2100;
-    html+='<button type="button" class="cal-d'+(out?' out':'')+(isSel?' sel':'')+(isToday?' today':'')+'"'+
+    dh+='<button type="button" class="cal-d'+(out?' out':'')+(isSel?' sel':'')+(isToday?' today':'')+'"'+
       (ok?' data-y="'+yy+'" data-m="'+mm+'" data-d="'+dd+'"':' disabled')+' aria-label="'+yy+'年'+mm+'月'+dd+'日"'+
       (isSel?' aria-pressed="true"':'')+'>'+dd+'</button>';
   }
-  ds.innerHTML=html;
-  $('calBig').textContent=calY+'年'+String(calM).padStart(2,'0')+'月';
-  $('calSub').textContent=hasSel?('已选 '+sel[0]+'年'+String(sel[1]).padStart(2,'0')+'月'+String(sel[2]).padStart(2,'0')+'日 · 周'+'日一二三四五六'[new Date(sel[0],sel[1]-1,sel[2]).getDay()]):'点日期即选中';
+  $('calDays').innerHTML=dh;
 }
 function initSolarUI(){
   SOLAR_GROUPS.forEach(pfx=>{
