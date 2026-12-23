@@ -90,12 +90,43 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .timebar .ts{color:var(--green)}
 .timebar .bad{color:var(--red)}
 
-/* ── custom date/time pickers ── */
-.dt-pick{display:flex;gap:5px;align-items:center;min-width:0;width:100%}
-.dt-pick select{flex:1 1 0;width:auto;min-width:0;height:42px;font-size:13px;font-weight:600;
-  padding:0 19px 0 7px;background-position:right 5px center;background-color:#fff;border-radius:9px;color:var(--ink)}
-.dt-pick .dt-y{flex:1.35 1 0}
-.dt-pick input{display:none}
+/* ── date button & calendar modal ── */
+.date-btn{width:100%;min-width:0;height:42px;border:1px solid var(--line);border-radius:9px;background:#fff;
+  display:flex;align-items:center;gap:7px;padding:0 10px;font-size:13px;font-weight:600;color:var(--ink);text-align:left;
+  transition:border-color .15s,box-shadow .15s;cursor:pointer}
+.date-btn:active{transform:scale(.995)}
+.date-btn svg{width:15px;height:15px;color:var(--red);flex:none}
+.date-btn .date-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.date-btn .date-ar{font-style:normal;color:var(--muted);font-size:10px;flex:none}
+.date-btn:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(178,138,69,.14)}
+.cal-mask{position:fixed;inset:0;z-index:130;background:rgba(38,35,31,.38);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.cal-mask.on{opacity:1;visibility:visible}
+.cal{position:fixed;z-index:140;left:50%;top:50%;width:min(346px,calc(100vw - 22px));max-height:calc(100vh - 24px);overflow:auto;
+  transform:translate(-50%,-48%) scale(.98);opacity:0;visibility:hidden;background:var(--paper);border-radius:18px;
+  border:1px solid var(--line);box-shadow:0 22px 60px rgba(0,0,0,.24);
+  transition:transform .2s cubic-bezier(.22,.8,.3,1),opacity .2s,visibility .2s}
+.cal.on{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible}
+.cal-top{background:linear-gradient(135deg,#a63d2f,#8f3326);color:#fff;padding:13px 16px 12px}
+.cal-top b{display:block;font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:.02em}
+.cal-top span{display:block;font-size:11.5px;opacity:.88;margin-top:3px}
+.cal-head{display:flex;align-items:center;gap:6px;padding:10px 12px 4px}
+.cal-nav{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;line-height:1;flex:none;padding:0 0 2px}
+.cal-nav:active{background:#f7f2e8}
+.cal-sel{flex:1;display:flex;justify-content:center;gap:6px;min-width:0}
+.cal-sel select{width:auto;height:34px;font-size:13px;font-weight:700;border-radius:9px;padding:0 22px 0 9px;background-color:#fff;background-position:right 7px center}
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);padding:6px 10px 2px;text-align:center;font-size:11px;color:var(--muted)}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:2px 10px 8px}
+.cal-d{height:38px;border:0;border-radius:50%;background:transparent;color:var(--ink);font-size:13.5px;font-variant-numeric:tabular-nums;
+  display:flex;align-items:center;justify-content:center;padding:0}
+.cal-d.out{color:#b8b0a3}
+.cal-d.today{box-shadow:inset 0 0 0 1.5px var(--gold);font-weight:700}
+.cal-d.sel{background:var(--red);color:#fff;font-weight:700;box-shadow:none}
+.cal-d:not(.sel):active{background:#f2ebde}
+.cal-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px dashed var(--line)}
+.cal-foot button{border:0;background:transparent;color:var(--red);font-size:13px;font-weight:600;padding:8px 10px;border-radius:9px}
+.cal-foot button:active{background:#f6efe2}
+.cal-hint{font-size:10.5px;color:var(--muted);text-align:center;flex:1}
+body.cal-open{overflow:hidden}
 
 /* ── chenggu ── */
 .cg{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start}
@@ -436,8 +467,10 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
   .ring{width:80px;height:80px;flex:none;margin:0}
   .ring .num{font-size:26px}
   .dim-row{grid-template-columns:74px 1fr 40px;font-size:11px;gap:5px}
-  .fields{grid-template-columns:1fr}
-  .person .fields.birth{grid-template-columns:1fr}
+  .fields{grid-template-columns:1.3fr 1fr}
+  .person .fields.birth{grid-template-columns:1fr 1fr}
+  .date-btn{font-size:12.5px;padding:0 8px;gap:5px}
+  .cal-d{height:42px;font-size:14.5px}
   .px-grid{grid-template-columns:30px repeat(4,1fr);font-size:10px}
   .px-l{padding:6px 1px;font-size:9.5px}
   .px-v{padding:6px 2px;line-height:1.5}
@@ -446,6 +479,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
   .cg-poem{font-size:15px;line-height:1.95}
 }
 @media(max-width:380px){
+  #formBirth.fields,.person .fields.birth{grid-template-columns:1fr}
   .p-gz span{font-size:21px}
   .p-hidden{font-size:9px}
   .vseg-b{padding:6px 10px}
@@ -624,6 +658,26 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
   <div class="glos-cats" id="glosCats" role="tablist" aria-label="名词分类"></div>
   <div class="glos-body" id="glosBody"></div>
 </aside>
+
+<div class="cal-mask" id="calMask"></div>
+<div class="cal" id="cal" role="dialog" aria-modal="true" aria-label="选择日期" aria-hidden="true">
+  <div class="cal-top"><b id="calBig">2000年01月</b><span id="calSub">点日期即选中</span></div>
+  <div class="cal-head">
+    <button class="cal-nav" id="calPrev" type="button" aria-label="上个月">‹</button>
+    <div class="cal-sel">
+      <select id="calYear" aria-label="年份"></select>
+      <select id="calMonth" aria-label="月份"></select>
+    </div>
+    <button class="cal-nav" id="calNext" type="button" aria-label="下个月">›</button>
+  </div>
+  <div class="cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+  <div class="cal-days" id="calDays"></div>
+  <div class="cal-foot">
+    <button id="calToday" type="button">今天</button>
+    <span class="cal-hint">可直接选年份 / 月份</span>
+    <button id="calCancel" type="button">取消</button>
+  </div>
+</div>
 
 <div class="sheet" id="infoSheet" hidden>
   <div class="sheet-in">
@@ -2221,47 +2275,91 @@ function cityOptions(prov){
   const arr=PROV_CITIES[prov]||PROV_CITIES['北京市'];
   return arr.map((c,i)=>'<option value="'+c[0]+'"'+(i===0?' selected':'')+'>'+c[0]+'</option>').join('');
 }
-/* ── 自定义日期 / 时间选择（手机上可直接选年份） ── */
+/* ── 日期选择：日历弹层（可直接选年份/月份），时间仍是独立输入 ── */
+let calTarget=null,calY=2000,calM=1;
 function initPickers(){
-  document.querySelectorAll('input[type=date],input[type=time]').forEach(inp=>{
+  document.querySelectorAll('input[type=date]').forEach(inp=>{
     if(inp.dataset.picked)return; inp.dataset.picked='1';
-    const isDate=inp.type==='date';
-    const wrap=document.createElement('span'); wrap.className='dt-pick'+(isDate?' date':' time');
+    const btn=document.createElement('button'); btn.type='button'; btn.className='date-btn';
+    btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span class="date-txt"></span><i class="date-ar">▾</i>';
     inp.style.display='none'; inp.setAttribute('aria-hidden','true'); inp.tabIndex=-1;
-    inp.parentNode.insertBefore(wrap,inp.nextSibling);
-    const mk=(cls,label)=>{const sel=document.createElement('select');sel.className=cls;sel.setAttribute('aria-label',label);wrap.appendChild(sel);return sel;};
-    if(isDate){
-      const ys=mk('dt-y','年'),ms=mk('dt-m','月'),ds=mk('dt-d','日');
-      ys.innerHTML=Array.from({length:201},(_,i)=>1900+i).map(y=>'<option value="'+y+'">'+y+'年</option>').join('');
-      ms.innerHTML=Array.from({length:12},(_,i)=>i+1).map(m=>'<option value="'+m+'">'+m+'月</option>').join('');
-      const fillDays=()=>{
-        const y=+ys.value||2000,m=+ms.value||1,days=new Date(y,m,0).getDate(),cur=+ds.value||1;
-        ds.innerHTML=Array.from({length:days},(_,i)=>i+1).map(d=>'<option value="'+d+'">'+d+'日</option>').join('');
-        ds.value=String(Math.min(cur,days));
-      };
-      const emit=()=>{inp.value=ys.value+'-'+String(ms.value).padStart(2,'0')+'-'+String(ds.value).padStart(2,'0');inp.dispatchEvent(new Event('change',{bubbles:true}));};
-      ys.onchange=()=>{fillDays();emit();}; ms.onchange=()=>{fillDays();emit();}; ds.onchange=emit;
-      wrap._sync=()=>{
-        const v=(inp.value||'').split('-').map(Number);
-        if(v.length===3&&v[0]>=1900&&v[0]<=2100){ys.value=String(v[0]);ms.value=String(v[1]);fillDays();ds.value=String(Math.min(v[2],+ds.options.length));}
-        else {const now=new Date();ys.value=String(now.getFullYear());ms.value=String(now.getMonth()+1);fillDays();ds.value=String(now.getDate());}
-      };
-    }else{
-      const hs=mk('dt-h','时'),mis=mk('dt-mi','分');
-      hs.innerHTML=Array.from({length:24},(_,i)=>i).map(h=>'<option value="'+h+'">'+String(h).padStart(2,'0')+'时</option>').join('');
-      mis.innerHTML=Array.from({length:60},(_,i)=>i).map(m=>'<option value="'+m+'">'+String(m).padStart(2,'0')+'分</option>').join('');
-      const emit=()=>{inp.value=String(hs.value).padStart(2,'0')+':'+String(mis.value).padStart(2,'0');inp.dispatchEvent(new Event('change',{bubbles:true}));};
-      hs.onchange=emit; mis.onchange=emit;
-      wrap._sync=()=>{
-        const v=(inp.value||'').split(':').map(Number);
-        if(v.length>=2&&!isNaN(v[0])){hs.value=String(v[0]);mis.value=String(v[1]||0);}
-        else{hs.value='12';mis.value='0';}
-      };
-    }
-    wrap._sync();
+    inp.parentNode.insertBefore(btn,inp.nextSibling);
+    btn.onclick=()=>openCal(inp);
+    btn._sync=()=>{
+      const v=(inp.value||'').split('-');
+      const ok=v.length===3&&+v[0];
+      btn.querySelector('.date-txt').textContent=ok?(v[0]+'年'+v[1]+'月'+v[2]+'日'):'请选择日期';
+      btn.setAttribute('aria-label','选择日期，当前 '+(ok?v[0]+'年'+v[1]+'月'+v[2]+'日':'未选择'));
+    };
+    btn._sync();
   });
+  const ys=$('calYear'),ms=$('calMonth');
+  if(ys&&!ys.dataset.init){
+    ys.dataset.init='1';
+    ys.innerHTML=Array.from({length:201},(_,i)=>1900+i).map(y=>'<option value="'+y+'">'+y+'年</option>').join('');
+    ms.innerHTML=Array.from({length:12},(_,i)=>i+1).map(m=>'<option value="'+m+'">'+m+'月</option>').join('');
+    ys.onchange=()=>{calY=+ys.value;renderCal();};
+    ms.onchange=()=>{calM=+ms.value;renderCal();};
+    $('calPrev').onclick=()=>shiftCal(-1);
+    $('calNext').onclick=()=>shiftCal(1);
+    $('calToday').onclick=()=>{const t=new Date();pickCal(t.getFullYear(),t.getMonth()+1,t.getDate());};
+    $('calCancel').onclick=closeCal;
+    $('calMask').onclick=closeCal;
+    $('calDays').onclick=e=>{const b=e.target.closest('.cal-d');if(!b||b.disabled||!b.dataset.y)return;pickCal(+b.dataset.y,+b.dataset.m,+b.dataset.d);};
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cal').classList.contains('on'))closeCal();});
+  }
 }
-function syncPickers(){document.querySelectorAll('.dt-pick').forEach(w=>{if(w._sync)w._sync();});}
+function syncPickers(){document.querySelectorAll('.date-btn').forEach(b=>{if(b._sync)b._sync();});}
+function openCal(inp){
+  calTarget=inp;
+  const v=(inp.value||'').split('-').map(Number);
+  if(v.length===3&&v[0]>=1900&&v[0]<=2100){calY=v[0];calM=v[1];}
+  else{const t=new Date();calY=t.getFullYear();calM=t.getMonth()+1;}
+  renderCal();
+  $('cal').classList.add('on');$('calMask').classList.add('on');
+  $('cal').setAttribute('aria-hidden','false');document.body.classList.add('cal-open');
+}
+function closeCal(){
+  $('cal').classList.remove('on');$('calMask').classList.remove('on');
+  $('cal').setAttribute('aria-hidden','true');document.body.classList.remove('cal-open');calTarget=null;
+}
+function shiftCal(d){
+  let y=calY,m=calM+d;
+  if(m<1){m=12;y--;} if(m>12){m=1;y++;}
+  if(y<1900||y>2100)return;
+  calY=y;calM=m;renderCal();
+}
+function pickCal(y,m,d){
+  if(!calTarget)return;
+  const inp=calTarget;
+  inp.value=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  closeCal();syncPickers();
+  inp.dispatchEvent(new Event('change',{bubbles:true}));
+}
+function renderCal(){
+  const ys=$('calYear'),ms=$('calMonth'),ds=$('calDays');if(!ys||!ds)return;
+  ys.value=String(calY);ms.value=String(calM);
+  const sel=(calTarget&&calTarget.value||'').split('-').map(Number);
+  const hasSel=sel.length===3&&sel[0]>=1900&&sel[1]>=1&&sel[2]>=1;
+  const first=new Date(calY,calM-1,1),start=(first.getDay()+6)%7;
+  const days=new Date(calY,calM,0).getDate(),prevDays=new Date(calY,calM-1,0).getDate();
+  const now=new Date(),ty=now.getFullYear(),tm=now.getMonth()+1,td=now.getDate();
+  let html='';
+  for(let i=0;i<42;i++){
+    const d=i-start+1;let yy=calY,mm=calM,dd=d,out=false;
+    if(d<1){mm=calM-1;if(mm<1){mm=12;yy--;}dd=prevDays+d;out=true;}
+    else if(d>days){mm=calM+1;if(mm>12){mm=1;yy++;}dd=d-days;out=true;}
+    const isSel=hasSel&&sel[0]===yy&&sel[1]===mm&&sel[2]===dd;
+    const isToday=yy===ty&&mm===tm&&dd===td;
+    const ok=yy>=1900&&yy<=2100;
+    html+='<button type="button" class="cal-d'+(out?' out':'')+(isSel?' sel':'')+(isToday?' today':'')+'"'+
+      (ok?' data-y="'+yy+'" data-m="'+mm+'" data-d="'+dd+'"':' disabled')+' aria-label="'+yy+'年'+mm+'月'+dd+'日"'+
+      (isSel?' aria-pressed="true"':'')+'>'+dd+'</button>';
+  }
+  ds.innerHTML=html;
+  $('calBig').textContent=calY+'年'+String(calM).padStart(2,'0')+'月';
+  $('calSub').textContent=hasSel?('已选 '+sel[0]+'年'+String(sel[1]).padStart(2,'0')+'月'+String(sel[2]).padStart(2,'0')+'日 · 周'+'日一二三四五六'[new Date(sel[0],sel[1]-1,sel[2]).getDay()]):'点日期即选中';
+}
 function initSolarUI(){
   SOLAR_GROUPS.forEach(pfx=>{
     const pv=$(pfx+'Prov'),ct=$(pfx+'City');
