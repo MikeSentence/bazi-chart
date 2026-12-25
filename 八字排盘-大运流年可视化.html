@@ -373,13 +373,30 @@ body.cal-open{overflow:hidden}
 .dy .gan{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700;line-height:1.25}
 .dy .yr{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:3px}
 .dy .tg2{font-size:10.5px;color:var(--muted);margin-top:2px}
+.dy-focus{background:#fbf5e9;border:1px solid #ecdcbb;border-radius:11px;padding:10px 12px;margin:10px 0 4px;font-size:12.5px;line-height:1.75;color:#52493a}
+.dy-focus:empty{display:none}
+.dy-focus b{color:var(--ink)}
+.dy-focus .dyf-tag{display:inline-block;font-size:10.5px;line-height:1.5;color:#8d6a24;background:#fff;border:1px solid #e6d3ac;border-radius:20px;padding:1px 8px;margin-right:7px;vertical-align:1px;white-space:nowrap}
+.natal-fold{margin:8px 0 6px;border-top:1px dashed var(--line);padding:8px 0 0}
+.natal-fold>summary{display:block}
+.natal-fold>summary .meta{float:right;font-weight:400;font-size:11px;color:var(--muted);max-width:70%;text-align:right;padding-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.natal-fold[open]>summary{margin-bottom:8px}
+.natal-fold .special{margin-top:0}
+.trend-fold{margin:8px 0 8px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:8px 0}
+.trend-fold>summary{display:block}
+.trend-fold>summary .meta{float:right;font-weight:400;font-size:11px;color:var(--muted);max-width:66%;text-align:right;padding-top:1px}
+.trend-fold[open]>summary{margin-bottom:7px}
+.trend-fold .card-sub{margin:0 0 6px}
+.years-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:13px 0 7px}
+.years-h b{font-family:'Noto Serif SC',serif;font-size:14px;color:var(--ink)}
+.years-h .meta{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .special{background:#fbf5e9;border:1px solid #ecdcbb;border-radius:11px;padding:12px 14px;margin-top:12px}
 .special h3{font-family:"Noto Serif SC",serif;font-size:14px;margin:0 0 6px;color:#8d6a24}
 .special p{font-size:12.5px;color:#52493a;margin:5px 0}
 
 /* ── interactive trend ── */
 .trend-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;position:relative}
-.trend-wrap svg{display:block;height:auto;touch-action:pan-y}
+.trend-wrap svg{display:block;height:auto;touch-action:pan-x pan-y}
 .trend-tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:7px;
   padding:4px 8px;font-size:11px;white-space:nowrap;transform:translate(-50%,-125%);opacity:0;transition:opacity .12s;font-variant-numeric:tabular-nums}
 .trend-tip.show{opacity:1}
@@ -573,6 +590,11 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
   .sticky-tabs{margin:-13px -12px 10px;padding:7px 12px}
   .two-col,.topic-cols,.pair-cols,.pair-grid,.match-head,.detail{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(2,1fr)}
+  #years{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  #years::-webkit-scrollbar{display:none}
+  #years .ly{flex:0 0 88px;min-height:94px;scroll-snap-align:center}
+  .dy-focus{font-size:12px;padding:9px 10px}
+  .trend-fold>summary .meta{max-width:62%}
   .pillars{gap:5px}
   .p-cap{padding:4px 5px;font-size:10px}
   .p-god{font-size:10px;margin-top:5px}
@@ -692,22 +714,21 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
     <div id="chenggu"></div>
   </div>
 
-  <div class="card">
-    <div class="card-h"><h2>大运</h2></div>
+  <div class="card" id="luckCard">
+    <div class="card-h"><h2>大运 · 流年</h2><span class="meta" id="focusLabel"></span></div>
+    <details class="cl-fold natal-fold" id="natalFold">
+      <summary>本命精讲<span class="meta" id="natalMeta"></span></summary>
+      <div id="specialBox"></div>
+    </details>
+    <details class="cl-fold trend-fold" id="trendFold">
+      <summary>流年趋势总览<span class="meta" id="trendMeta"></span></summary>
+      <p class="card-sub">一生曲线：越高越顺（最高 +3）、越低越有压力（最低 −3）；点一下选年份，左右滑动看完整曲线（电脑端也可按住拖动）。选好后，下面的大运、摘要和十年流年会一起切换。</p>
+      <div class="trend-wrap" id="trend"></div>
+    </details>
     <p class="card-sub" id="dayunMeta"></p>
     <div class="timeline" id="timeline"></div>
-    <div id="specialBox"></div>
-  </div>
-
-  <div class="card">
-    <div class="card-h"><h2>流年趋势</h2><span class="meta" id="trendMeta"></span></div>
-    <p class="card-sub">曲线越高越顺（最高 +3）、越低越有压力（最低 −3）；点按或拖动曲线可以选年份，下面的“十年流年”会跟着切换。</p>
-    <div class="trend-wrap" id="trend"></div>
-  </div>
-
-  <div class="card">
-    <div class="card-h"><h2>十年流年</h2><span class="meta" id="focusLabel"></span></div>
-    <p class="card-sub">每张大运管十年；卡片里是流年干支、十神和倾向分（顺＝加分，压力＝扣分）。点任意年份，下面列出它与你四柱、当前大运的冲合刑害关系。</p>
+    <p class="dy-focus" id="dayunFocus"></p>
+    <div class="years-h"><b>十年流年</b><span class="meta" id="yearsMeta"></span></div>
     <div class="grid" id="years"></div>
     <div class="detail" id="detail"></div>
   </div>
@@ -1021,12 +1042,17 @@ function yearScore(year,ps,dy,an){
 }
 function todayJD(){const t=new Date();return jdCivil(t.getFullYear(),t.getMonth()+1,t.getDate(),12,0);}
 function findDayun(dy,year){
-  const nowYear=new Date().getFullYear();
-  const jd=(year===nowYear)?todayJD():jdCivil(year,7,1,12,0);
-  for(let i=0;i<dy.list.length;i++){
-    if(jd>=dy.list[i].start&&jd<dy.list[i].end)return i;
+  // 按大运起始年份的十年区块归属：2024 起步的大运管 2024–2033 这十张流年卡，
+  // 与时间线、趋势图、流年精讲共用同一口径，避免交运年（如 2034）各处归属不一致。
+  for(let i=dy.list.length-1;i>=0;i--){
+    if(year>=civilFromJD(dy.list[i].start).y)return i;
   }
   return 0;
+}
+function luckYearClamp(y){
+  const list=state.dy.list;
+  const lo=civilFromJD(list[0].start).y,hi=civilFromJD(list[list.length-1].start).y+9;
+  return Math.max(lo,Math.min(hi,Math.round(y)));
 }
 // 真太阳时换算：经度时差 + 均时差（Meeus 太阳视黄经低精度公式）
 // 省 → 地级市（城区近似东经度数，单位 °E）
@@ -1207,14 +1233,15 @@ function compute(mode){
   const jd=jdCivil(birth.y,birth.m,birth.d,birth.h,birth.min);
   state.an=chartAnalyze(ps);
   state.dy=buildDayun(ps,state.gender,jd);
-  state.sel=Math.max(0,findDayun(state.dy,new Date().getFullYear()));
-  state.year=new Date().getFullYear();
+  state.year=luckYearClamp(new Date().getFullYear());
+  state.sel=findDayun(state.dy,state.year);
   $('timebar').innerHTML=timebarHTML(birth,solar,mode);
   updateSolarInfos();
   render();
 }
 function render(){
-  renderSummary();renderPillars();renderElements();renderChenggu();renderDayun();renderTrend();renderYears();renderTopicContent();
+  renderSummary();renderPillars();renderElements();renderChenggu();renderNatal();
+  renderDayunMeta();renderTimeline();renderDayunFocus();renderTrend();renderYears();renderTopicContent();
   linkifyTerms($('reading'));
 }
 
@@ -1404,26 +1431,56 @@ function renderClassical(ps,an){
   return '<div class="classical"><h3>古籍对照 · 调候与日柱</h3>'+thHTML+jbHTML+d60HTML+
     '<p class="note-small">以上取自《穷通宝鉴》《金不换大运》《六十日用法口诀》的传统查表，与页面按五行加权算出的喜忌属于不同口径，可能不一致；古籍文字带时代语境，仅供对照参考，不作定论。</p></div>';
 }
-function renderDayun(){
-  const {dy,an}=state,tj=todayJD();
+function renderNatal(){
+  const ps=state.ps;
+  $('natalMeta').textContent=ps.map(p=>p.gan+p.zhi).join(' ')+' · '+(state.gender==='male'?'男命':'女命');
+  $('specialBox').innerHTML=specialNarrativeHTML();
+  linkifyTerms($('specialBox'));
+}
+function renderDayunMeta(){
+  const {dy}=state;
   $('dayunMeta').innerHTML='从月柱 <b>'+state.ps[1].gan+state.ps[1].zhi+'</b> 起，'+(state.gender==='male'?'男':'女')+'命 · 年干 '+state.ps[0].gan+
     '（'+(YANG[state.ps[0].ganIdx]?'阳':'阴')+'）→ <b>'+(dy.forward?'顺排':'逆排')+'</b>：距'+(dy.forward?'下一节':'上一节')+
     ' 约 '+dy.days.toFixed(1)+' 天，三天折一岁（一天折四个月）→ <b>'+dy.startYears.toFixed(2)+' 岁</b>起运，交运约 <b>'+
-    zhDate(civilFromJD(dy.startJD))+'</b>。卡片从上到下：干支、十神、年份；红点为选中的大运，金点为今天所在的大运。';
+    zhDate(civilFromJD(dy.startJD))+'</b>。红框＝所选大运，金点＝今年所在的大运；点大运卡选中它管的十年，再点流年卡或趋势曲线选具体年份。';
+  linkifyTerms($('dayunMeta'));
+}
+function renderTimeline(){
+  const {dy,an}=state;
+  const nowIdx=findDayun(dy,new Date().getFullYear());
   $('timeline').innerHTML=dy.list.map((d,i)=>{
-    const a=civilFromJD(d.start),b=civilFromJD(d.end);
-    const isNow=tj>=d.start&&tj<d.end;
-    return '<div class="dy '+(i===state.sel?'on':'')+(isNow?' now':'')+'" data-i="'+i+'"><span class="dot"></span>'+
+    const a=civilFromJD(d.start).y;
+    return '<div class="dy '+(i===state.sel?'on':'')+(i===nowIdx?' now':'')+'" data-i="'+i+'" role="button" tabindex="0" aria-pressed="'+(i===state.sel)+'"><span class="dot"></span>'+
       '<div class="dy-card"><div class="gan">'+d.pillar.gan+d.pillar.zhi+'</div>'+
       '<div class="tg2">'+tenGod(an.dgan,d.pillar.gan)+'</div>'+
-      '<div class="yr">'+a.y+'–'+b.y+'</div></div></div>';
+      '<div class="yr">'+a+'–'+(a+9)+'</div></div></div>';
   }).join('');
-  $('specialBox').innerHTML=specialNarrativeHTML();
-  linkifyTerms($('dayunMeta'));linkifyTerms($('specialBox'));
-  $('timeline').querySelectorAll('.dy').forEach(el=>el.onclick=()=>{state.sel=+el.dataset.i;renderDayun();renderYears();});
-  const box=$('timeline');
-  const active=box.querySelector('.dy.on');
+  $('timeline').querySelectorAll('.dy').forEach(el=>{
+    el.onclick=()=>chooseDayun(+el.dataset.i);
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseDayun(+el.dataset.i);}};
+  });
+  const box=$('timeline'),active=box.querySelector('.dy.on');
   if(active)box.scrollLeft=Math.max(0,active.offsetLeft-box.clientWidth/2+active.clientWidth/2);
+}
+function renderDayunFocus(){
+  const d=state.dy.list[state.sel];if(!d)return;
+  const a=civilFromJD(d.start).y;
+  $('dayunFocus').innerHTML='<span class="dyf-tag">所选大运 · '+a+'–'+(a+9)+'</span>'+dyPlain(d);
+  linkifyTerms($('dayunFocus'));
+}
+function chooseDayun(i){
+  const d=state.dy.list[i];if(!d)return;
+  const a=civilFromJD(d.start).y,nowY=new Date().getFullYear();
+  applySelection((nowY>=a&&nowY<=a+9)?nowY:a);
+}
+function applySelection(y){
+  const {dy}=state;
+  y=luckYearClamp(y);
+  const prevSel=state.sel;
+  state.year=y;state.sel=findDayun(dy,y);
+  renderYears();
+  renderTrend();
+  if(state.sel!==prevSel){renderTimeline();renderDayunFocus();}
 }
 function yearTopic(g){
   const grp=godGroup(g);
@@ -1483,7 +1540,7 @@ function specialNarrativeHTML(){
     const rel=ps.map((p,i)=>{const r=zhiRel(yp.zhi,p.zhi);return r.length?PNAMES[i]+'支'+p.zhi+r.join('/'):'';}).filter(Boolean).join('、');
     return '<b>'+y+' '+yp.gan+yp.zhi+'</b>——'+tenGod(dg,yp.gan)+'透，倾向'+t+(rel?'（'+rel+'）':'')+'。';
   }).join(' ');
-  return '<div class="special"><h3>本命精讲 · '+ps.map(p=>p.gan+p.zhi).join(' ')+' · '+(gender==='male'?'男':'女')+'</h3>'+
+  return '<div class="special">'+
     '<p><b>格局：</b>'+dg+'日主生于'+ps[1].zhi+'月，月令主气 '+mz+' 为「'+mg+'」当令——'+MONTH_GOD_PLAIN[mg]+
     '天干另有 '+tgans+'。加权扶抑约 '+an.support.toFixed(1)+' : '+an.drain.toFixed(1)+'，判为'+(an.strong?'偏强':'偏弱')+
     '，喜 '+likes.join('、')+'，忌 '+avoids.join('、')+'。'+(pats.length?'<br><b>组合：</b>'+pats[0][0]+'——'+pats[0][1]:'')+'</p>'+
@@ -1518,8 +1575,10 @@ function renderTrend(){
     const vx=(clientX-r.left)/r.width*W;
     let best=pts[0],bd=1e9;
     for(const p of pts){const d=Math.abs(X(p.y)-vx);if(d<bd){bd=d;best=p;}}
+    const prevSel=state.sel;
     state.year=best.y;state.sel=findDayun(state.dy,best.y);
-    renderDayun();renderYears();
+    renderYears();
+    if(state.sel!==prevSel){renderTimeline();renderDayunFocus();}
     const line=$('trendCross');if(line){line.setAttribute('x1',X(best.y));line.setAttribute('x2',X(best.y));}
     svg.querySelectorAll('circle').forEach(c=>{const on=+c.dataset.y===best.y;c.setAttribute('r',on?5:2.6);c.setAttribute('fill',on?'#a63d2f':'#b28a45');});
     tip.textContent=best.y+' · '+best.s.toFixed(2);
@@ -1527,23 +1586,49 @@ function renderTrend(){
     tip.style.top=(Y(best.s)/H*r.height)+'px';
     tip.classList.add('show');
   };
-  svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);pick(e.clientX);};
-  svg.onpointermove=e=>{if(e.buttons)pick(e.clientX);};
-  svg.onpointerup=()=>{setTimeout(()=>tip.classList.remove('show'),1000);};
+  let tId=null,tStart=null,tMoved=false;
+  svg.onpointerdown=e=>{
+    if(e.pointerType==='mouse'){svg.setPointerCapture(e.pointerId);pick(e.clientX);return;}
+    tId=e.pointerId;tStart={x:e.clientX,y:e.clientY};tMoved=false;
+  };
+  svg.onpointermove=e=>{
+    if(e.pointerType==='mouse'){if(e.buttons)pick(e.clientX);return;}
+    if(tStart&&e.pointerId===tId&&(Math.abs(e.clientX-tStart.x)>8||Math.abs(e.clientY-tStart.y)>8))tMoved=true;
+  };
+  const endPoint=e=>{
+    if(e.pointerType==='mouse'){setTimeout(()=>tip.classList.remove('show'),1000);return;}
+    if(tId===null||e.pointerId!==tId)return;
+    const wasMoved=tMoved;tId=null;tStart=null;tMoved=false;
+    if(!wasMoved&&e.type==='pointerup')pick(e.clientX);
+    setTimeout(()=>tip.classList.remove('show'),1000);
+  };
+  svg.onpointerup=endPoint;
+  svg.onpointercancel=endPoint;
   const cur=svg.querySelector('circle[data-y="'+state.year+'"]');
-  if(cur)wrap.scrollLeft=Math.max(0,parseFloat(cur.getAttribute('cx'))/W*svg.getBoundingClientRect().width-wrap.clientWidth/2);
+  if(cur&&wrap.clientWidth>0)wrap.scrollLeft=Math.max(0,parseFloat(cur.getAttribute('cx'))/W*svg.getBoundingClientRect().width-wrap.clientWidth/2);
+}
+function initLuckUI(){
+  const tf=$('trendFold');if(!tf)return;
+  if(window.matchMedia('(min-width:761px)').matches)tf.open=true;
+  tf.addEventListener('toggle',()=>{if(tf.open)renderTrend();});
 }
 function renderYears(){
   const {dy,an,ps}=state,d=dy.list[state.sel],a=civilFromJD(d.start).y,now=new Date().getFullYear();
   $('years').innerHTML=Array.from({length:10},(_,k)=>{
     const y=a+k,yp=yearPillar(y),s=yearScore(y,ps,d,an);
     const t=s>=.8?'顺':(s<=-.8?'压力':'平');
-    return '<div class="ly '+(y===state.year?'on':'')+(y===now?' cur':'')+'" data-y="'+y+'">'+
+    return '<div class="ly '+(y===state.year?'on':'')+(y===now?' cur':'')+'" data-y="'+y+'" role="button" tabindex="0" aria-pressed="'+(y===state.year)+'">'+
       '<div class="y">'+y+'</div><div class="gz">'+yp.gan+yp.zhi+'</div>'+
       '<div class="g">'+tenGod(ps[2].gan,yp.gan)+'</div><span class="tend t-'+t+'">'+t+' '+s.toFixed(1)+'</span></div>';
   }).join('');
-  $('years').querySelectorAll('.ly').forEach(el=>el.onclick=()=>{state.year=+el.dataset.y;renderYears();const c=$('trend').querySelector('circle[data-y="'+state.year+'"]');if(c&&c.onclick)c.onclick();});
-  $('focusLabel').textContent=d.pillar.gan+d.pillar.zhi+' · '+state.year+' 年';
+  $('years').querySelectorAll('.ly').forEach(el=>{
+    el.onclick=()=>applySelection(+el.dataset.y);
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();applySelection(+el.dataset.y);}};
+  });
+  const box=$('years'),onEl=box.querySelector('.ly.on');
+  if(onEl&&box.scrollWidth>box.clientWidth+4)box.scrollLeft=Math.max(0,onEl.offsetLeft-box.clientWidth/2+onEl.offsetWidth/2);
+  $('yearsMeta').textContent=a+'–'+(a+9)+' · 点年份看精讲';
+  $('focusLabel').textContent=d.pillar.gan+d.pillar.zhi+'运 · '+state.year+' 年';
   renderDetail();
 }
 function renderDetail(){
@@ -4177,7 +4262,7 @@ function openGlos(on,noFocus){
 }
 
 const TERM_SKIP_TAGS={BUTTON:1,A:1,SCRIPT:1,STYLE:1,CODE:1,INPUT:1,SELECT:1,TEXTAREA:1,SUMMARY:1,TD:1,TH:1};
-const TERM_SKIP_CLS=['term-link','bar-row','sha-chart','tag','kv','cl-poem','pstar','badge','t-table','big'];
+const TERM_SKIP_CLS=['term-link','bar-row','sha-chart','tag','kv','cl-poem','pstar','badge','t-table','big','dyf-tag'];
 let TERM_RE=null,TERM_MAP=null;
 function buildTermIndex(){
   TERM_MAP=new Map();
@@ -4766,6 +4851,7 @@ function init(){
   sheet.onclick=e=>{if(e.target===sheet)sheet.hidden=true;};
   renderTopicTabs();
   initGlos();
+  initLuckUI();
   const saved=restoreState();
   setChartMode(saved.chartMode==='pillars'?'pillars':'birth');
   setMatchMode(saved.matchMode==='birth'?'birth':'pillars');
