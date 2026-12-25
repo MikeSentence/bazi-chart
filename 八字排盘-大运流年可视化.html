@@ -1833,6 +1833,51 @@ function kwInfo(){
   state.ps.forEach((p,i)=>{if(i!==2&&kw.indexOf(p.zhi)>=0)hits.push(PNAMES[i]+'支'+p.zhi);});
   return {kw,hits};
 }
+/* 条件规则表：命中即拼，按权重取前几条，避免每盘同一段话 */
+function pickRules(list,ctx,max){
+  return list.filter(r=>r.when(ctx)).sort((a,b)=>b.w-a.w).slice(0,max||4).map(r=>r.t(ctx)).join('');
+}
+function spouseAidText(o){
+  const R=[
+    {w:100,when:c=>c.favor>0&&c.strong,t:c=>'<b>'+c.starEl+'</b> 是你的喜神，日主也扛得住：伴侣多半在资源、人脉或生活安排上帮得上你，感情对你是加分项。'},
+    {w:100,when:c=>c.favor>0&&!c.strong,t:c=>'<b>'+c.starEl+'</b> 是你的喜神：伴侣更像来托底的人，照顾你、替你分担，你也能借对方的力站稳。'},
+    {w:100,when:c=>c.favor<=0&&c.strong,t:c=>'<b>'+c.starEl+'</b> 是你的忌神，好在你日主够强、接得住：关系里付出和摩擦都不少，但不至于被拖着走；把话说明白、界限划清，消耗就小很多。'},
+    {w:100,when:c=>c.favor<=0&&!c.strong,t:c=>'<b>'+c.starEl+'</b> 是你的忌神，日主又偏弱：亲密关系里你容易付出多、被管得多，累的时候先顾自己；选人优先挑脾气温和、愿意给你空间的类型。'},
+    {w:95,when:c=>c.posLen===0,t:c=>'命里没看到明显的'+c.starName+'：缘分更多靠后天环境带出来（工作、朋友介绍），慢一点、看相处，比看第一眼准。'},
+    {w:90,when:c=>!c.female&&c.bijie>=c.cs+2,t:c=>'命里比劫 '+c.bijie+' 处偏多：钱和人情容易被同辈分走，合伙、借贷、担保先立规矩，别让朋友的事挤占两个人的资源。'},
+    {w:88,when:c=>c.rels.some(x=>x.r.indexOf('冲')>=0),t:c=>{const x=c.rels.find(y=>y.r.indexOf('冲')>=0);const extra=x.r.some(v=>v==='刑'||v==='自刑'||v==='害'||v==='破');return '夫妻宫被'+x.n+'支'+x.z+x.r.join('、')+'：这层关系容易聚少离多、异地或节奏重组，沟通频率要比一般情侣高'+(extra?'；相处里也容易较劲、翻旧账，小事别攒成大情绪':'')+'。';}},
+    {w:87,when:c=>c.mixed,t:c=>'正官七杀并见：两种类型都吸引你，先想清楚自己要什么，别在摇摆里耗时间。'},
+    {w:86,when:c=>c.rels.some(x=>x.r.indexOf('合')>=0),t:c=>{const x=c.rels.find(y=>y.r.indexOf('合')>=0);const extra=x.r.some(v=>v==='破'||v==='害');return '夫妻宫与'+x.n+'支'+x.z+x.r.join('、')+'：关系容易被家庭或工作环境推着走，推进快，也要留意别被外人节奏带着跑'+(extra?'；合里带耗，推进中会有反复，别急着定':'')+'。';}},
+    {w:85,when:c=>c.palaceHasStar,t:c=>'夫妻宫里就藏着'+c.starName+'：缘分贴身，容易在日常生活圈里遇到，相处也偏实在。'},
+    {w:84,when:c=>c.palaceGod==='比肩'||c.palaceGod==='劫财',t:c=>'夫妻宫坐比劫：两个人都独立、有主见，容易各执己见；钱和家务先分工，别靠默契硬扛。'},
+    {w:84,when:c=>c.female&&c.palaceGod==='伤官',t:c=>'夫妻宫坐伤官：你眼光高、嘴上直，容易挑对方的毛病；把要求说成具体需求，比批评管用。'},
+    {w:83,when:c=>c.dayHeStar,t:c=>'日主与'+c.starName+'天干相合：两个人容易看对眼、黏得住，感情里你偏主动投入。'},
+    {w:82,when:c=>c.palaceGod==='正印'||c.palaceGod==='偏印',t:c=>'夫妻宫坐印：关系偏亲情化，对方像长辈一样照顾你，安全感强，激情要靠两个人主动制造。'},
+    {w:81,when:c=>c.curRel.indexOf('合')>=0,t:c=>'当前大运合夫妻宫：这十年感情更容易有实质推进。'},
+    {w:81,when:c=>c.curRel.indexOf('冲')>=0,t:c=>'当前大运冲夫妻宫：这十年感情变动感强，异地、重组或节奏调整都可能出现。'},
+    {w:80,when:c=>c.palaceGod==='食神',t:c=>'夫妻宫坐食神：伴侣温和、会生活，日子过得舒服，对你偏助力。'},
+    {w:78,when:c=>c.rels.some(x=>x.r.indexOf('冲')<0&&x.r.some(v=>v==='刑'||v==='自刑'||v==='害'||v==='破')),t:c=>{const x=c.rels.find(y=>y.r.indexOf('冲')<0&&y.r.some(v=>v==='刑'||v==='自刑'||v==='害'||v==='破'));return '夫妻宫与'+x.n+'支'+x.z+x.r.join('、')+'：相处里容易较劲、翻旧账，小事别攒成大情绪。';}},
+    {w:76,when:c=>c.deLing,t:c=>c.starName+'在月令当季、力量足：对方在你生活里存在感强，感情事也更容易早早摆上台面。'},
+    {w:74,when:c=>c.posLen>0&&c.outLen===0,t:c=>c.starName+'都藏在地支：缘分偏内敛，多半靠相处慢慢升温，不太靠一眼定终身。'},
+    {w:72,when:c=>c.female&&c.bijie>=3,t:c=>'比劫 '+c.bijie+' 处偏多：你独立、有主见，容易替对方拿主意；多问一句对方的想法，争执会少很多。'}
+  ];
+  return pickRules(R,o,4);
+}
+function peerAidText(o){
+  const R=[
+    {w:100,when:c=>c.favor>0&&c.strong,t:c=>'比劫五行属 <b>'+c.eg+'</b>，对你是喜神，你日主也强：同辈多半来帮你，但你主见也强，合作时把分工写清楚，别让两股劲顶在一起。'},
+    {w:100,when:c=>c.favor>0&&!c.strong,t:c=>'比劫五行属 <b>'+c.eg+'</b>，对你是喜神：同辈和合伙人多半是来托底的，适合团队作战、互相介绍资源，你也能借他们的力站稳。'},
+    {w:100,when:c=>c.favor<=0&&c.strong,t:c=>'比劫五行属 <b>'+c.eg+'</b>，对你是忌神，好在你扛得住：朋友多时容易分薄资源，合伙先谈规则、账目白纸黑字，消耗就小很多。'},
+    {w:100,when:c=>c.favor<=0&&!c.strong,t:c=>'比劫五行属 <b>'+c.eg+'</b>，对你是忌神，日主又偏弱：朋友多时容易被借钱、替人背事，你自己又偏累；先顾自己的底盘，合伙、担保能缓就缓。'},
+    {w:90,when:c=>c.bj>c.cs+1,t:c=>'比劫 '+c.bj+' 处明显多于财星 '+c.cs+' 处：赚钱机会容易被人分走，合伙、借贷、担保都要留个心眼，出资和退出规则写清楚。'},
+    {w:85,when:c=>c.yangren,t:c=>'羊刃入命：脾气里有股刚劲，合伙时别硬碰硬，先降温再谈事。'},
+    {w:82,when:c=>c.monthRel.indexOf('冲')>=0,t:c=>'兄弟宫（月支）被冲：同辈关系容易有变动或距离感，合作节奏要留缓冲。'},
+    {w:80,when:c=>c.monthRel.indexOf('合')>=0,t:c=>'兄弟宫（月支）被合：同辈容易黏在一起，合作推进快，也要留意别被人情绑住。'},
+    {w:78,when:c=>c.curGrp==='比劫',t:c=>'当前大运走比劫：这十年同辈、合伙、竞争的事明显变多，权责先说清。'},
+    {w:74,when:c=>c.bj<=1,t:c=>'比劫只有 '+c.bj+' 处：不太靠同辈，更多靠自己或长辈，合伙时你偏主导。'}
+  ];
+  return pickRules(R,o,3);
+}
 
 function buildMarriage(){
   const ps=state.ps,an=state.an,dy=state.dy,gender=state.gender,names=['年','月','日','时'];
@@ -1881,6 +1926,12 @@ function buildMarriage(){
     '劫财':'伴侣行动力强、重朋友，钱和界限要先说清楚。'
   };
   const kw=kwInfo();
+  const Gm=godStats();
+  const aidCtx={starEl,starName,female,favor:favor.score,strong:an.strong,posLen:pos.length,outLen:out.length,
+    bijie:Gm.cnt['比劫'],cs:Gm.cnt['财星'],palaceGod:mainPalaceGod,
+    palaceHasStar:HIDDEN[ps[2].zhiIdx].some(g=>GAN_EL[GAN.indexOf(g)]===starEl),
+    rels,deLing:ZHI_EL[ps[1].zhiIdx]===starEl,curRel,mixed,
+    dayHeStar:pos.some(p=>p.out&&pairIn(dayGan,p.g,GANHE))};
   const palaceRelPlain=rels.map(x=>{
     const who={'年':'原生家庭／早年环境','月':'工作环境和父母','时':'子女与晚年节奏'}[x.n];
     if(x.r.indexOf('冲')>=0)return '<b>与'+x.n+'支'+x.z+'相冲</b>：代表和'+who+'容易有拉扯，聚少离多或意见不合时要多沟通。';
@@ -1889,11 +1940,11 @@ function buildMarriage(){
   }).join('');
   const plain=[
     ['配偶星怎么看',(female?'女命看官杀（正官＝稳重型，七杀＝强势／有冲劲型）；男命看财星（正财＝顾家型，偏财＝灵活／有人缘型）。':'男命看财星（正财＝顾家务实用，偏财＝灵活有人缘型）。')+'你是'+(female?'女':'男')+'命，所以看<b>'+starName+'</b>：五行属 <b>'+starEl+'</b>，命盘里共 <b>'+pos.length+'</b> 处'+(out.length?'（天干明透 '+out.length+' 处，其余藏在地支）':'（都藏在地支，不外露）')+'。'+
-      (pos.length===0?'命里没看到明显的'+starName+'：不代表没有感情，而是缘分更多靠后天环境（工作、朋友介绍）带出来，不太会是“一眼定终身”的命。':pos.length===1?'只有 1 处：感情线索比较集中，认定了就偏专一，节奏偏慢热。':'有 '+pos.length+' 处：异性缘和选择都不少，感情事在你生活里占的分量不小；选择多也容易挑花眼，慢一点定更稳。')],
+      (pos.length===0?'命里没看到明显的'+starName+'：缘分更多靠后天环境带出来（工作、朋友介绍），慢一点、看相处，比看第一眼准。':pos.length===1?'只有 1 处：感情线索比较集中，认定了就偏专一，节奏偏慢热。':'有 '+pos.length+' 处：异性缘和选择都不少，感情事在你生活里占的分量不小；选择多也容易挑花眼，慢一点定更稳。')],
     ['正缘类型',pos.length?pos.length+' 处分别落在：'+listText+'。'+gods.map(g=>'<b>'+g+'</b>：'+TG_PLAIN[g]).join('；')+'。'+(mixed?'<br>命里正官、七杀同时出现（官杀混杂）：既会被稳重踏实型吸引，也会被有挑战、有气场的人吸住，容易在两种类型间摇摆，先想清楚自己要什么更重要。':''):'命里未见'+starName+'，不做类型判断。'],
-    ['是助力还是消耗','<b>'+starEl+'</b> 是你的'+(favor.score>0?'<b>喜神</b>：伴侣大概率是来帮你的，生活上照顾、或资源上给力，感情对你是加分项。':'<b>忌神</b>：不是感情不好，而是亲密关系里你容易付出多、被管得多；选人优先挑脾气温和、愿意给你空间的类型。')],
+    ['是助力还是消耗',spouseAidText(aidCtx)],
     ['夫妻宫','日支 <b>'+spouseZhi+'</b> 是夫妻宫，藏干 '+palaceGods.join('、')+'：'+(PALACE_MEANING[mainPalaceGod]||'')+(rels.length?'<br>'+palaceRelPlain:'与年、月、时支没有明显冲合，感情节奏偏平顺。')],
-    ['桃花与空亡',(peachIn?'命里带<b>桃花（咸池）</b>：异性缘不错，容易被喜欢；桃花多也要注意分寸和边界。':'<b>桃花（咸池）</b>未见：不是没人喜欢，而是感情更靠相处和了解慢慢升温，不太吃一见钟情那一套。')+(kw.hits.length?'日柱空亡在 '+kw.kw.join('、')+'，'+kw.hits.join('、')+' 落在空亡：对应宫位的事容易有“落空感”，想得多，别光在心里推演。':'日柱空亡在 '+kw.kw.join('、')+'，原局其他地支没落在上面，不构成空亡影响。')],
+    ['桃花与空亡',(peachIn?'命里带<b>桃花（咸池）</b>：异性缘不错，容易被喜欢；桃花多也要注意分寸和边界。':'<b>桃花（咸池）</b>未见：感情更靠相处和了解慢慢升温，一见钟情那一套对你不太管用。')+(kw.hits.length?'日柱空亡在 '+kw.kw.join('、')+'，'+kw.hits.join('、')+' 落在空亡：对应宫位的事容易有“落空感”，想得多，别光在心里推演。':'日柱空亡在 '+kw.kw.join('、')+'，原局其他地支没落在上面，不构成空亡影响。')],
     ['当前这步大运','<b>'+cur.pillar.gan+cur.pillar.zhi+'（'+dayunRange(cur)+'）</b>：'+(curRel.indexOf('合')>=0?'运支与夫妻宫相合，这十年感情更容易有实质推进（恋爱、同居、结婚的节奏）。':curRel.indexOf('冲')>=0?'运支冲夫妻宫，这十年感情变动感强（异地、聚少离多或关系重组），沟通比平时更重要。':'运支与夫妻宫没有明显冲合，感情节奏偏平。')]
   ];
   const boxes='<div class="topic-cols">'+
@@ -1958,7 +2009,7 @@ function buildWealth(){
   const zc=G.cnt['正财'],pc=G.cnt['偏财'],cnt=G.cnt['财星'];
   const plain=[];
   plain.push(['财星是什么','财星＝你克的五行，代表钱、资源和现实回报。你的财星属 <b>'+wEl+'</b>，命盘里共 <b>'+cnt+'</b> 处（天干明透 '+out.length+' 处、地支藏干 '+hiddenCount+' 处）。'+
-    (cnt>=3?'数量偏多：和钱有关的机会多，对赚钱敏感，收入渠道可能不止一条；但“财源多”不等于“真有钱”，还要看留不留得住。':cnt>=1?'数量适中：财源集中在主业或一两条线上，稳扎稳打型。':'命里没看到财星：不是没钱，而是你天生不把“钱”当主题，收入更容易跟着技能、职位或平台走。')]);
+    (cnt>=3?'数量偏多：和钱有关的机会多，对赚钱敏感，收入渠道可能不止一条；但“财源多”不等于“真有钱”，还要看留不留得住。':cnt>=1?'数量适中：财源集中在主业或一两条线上，稳扎稳打型。':'命里没看到财星：钱不是你生活的主题，收入更容易跟着技能、职位或平台走，把专业做深，回报自然跟上来。')]);
   if(cnt>0){
     plain.push(['明财还是暗财',(out.length?'天干明透 '+out.length+' 处：钱的事摆得上台面，收入来源比较公开（工资、正经营业）。':'财星都藏在地支：属于“暗财”，钱不容易被外人看见，适合闷声攒。')+(hiddenCount?'<br>地支藏干 '+hiddenCount+' 处：偏暗财、副业或家人给的资源。':'')]);
   }
@@ -1966,7 +2017,7 @@ function buildWealth(){
     plain.push(['怎么赚更顺',(zc?'<b>正财</b> '+zc+' 处：稳定的钱——工资、长期生意、固定客户，靠踏实和时间积累。':'')+(pc?'<b>偏财</b> '+pc+' 处：浮动的钱——奖金、提成、投资、副业、人脉带来的机会财，来得快去得也快。':'')+'<br>'+(zc&&pc?'两种都有：既能拿稳工资，也会动别的脑筋；注意别把稳的那份也拿去冒险。':zc?'只有正财：更适合稳定收入，不太适合赌行情、重仓投机。':'只有偏财：收入起伏大，要靠机会吃饭，记得先留出稳定的现金流底。')+'<br>取象上的性格差别：<b>正财</b>偏务实、精打细算，花钱先算回报，传统上也说容易显得计较、保守；<b>偏财</b>偏大方、人缘广、敢抓机会，传统上认为偏财旺适合做生意、投机、抓风口，也容易有意外之财（如中奖、横财），但钱来得快去得也快，要留后手。']);
   }
   plain.push(['有没有财库','财库就是“存钱的仓库”：辰、戌、丑、未是四个库，只有对应你财星五行的那个才是你的财库——你的财库是「<b>'+ck+'</b>」。'+
-    (hasCk?'<br>命里带了「'+ck+'」：相当于自带一个存钱口袋，收入更容易留得住，守家底的底子比没有库的人强一些。'+(ckChong.length?'不过命里另有「'+ckChong.join('、')+'」与财库相冲：库被冲，守财会打折，也可能存了又拿出来花——最好用定期、定投、不动产等“不容易随手取”的方式锁住。':'库没被冲，攒钱底子算稳。'):'<br>命盘里没有「'+ck+'」——也就是常说的“没有财库”。不是没钱，而是钱容易从手里过：挣得比攒得顺。攒钱别靠自觉，要靠制度（工资一到先转走一部分、定期、定投之类）。')+
+    (hasCk?'<br>命里带了「'+ck+'」：相当于自带一个存钱口袋，收入更容易留得住，守家底的底子比没有库的人强一些。'+(ckChong.length?'不过命里另有「'+ckChong.join('、')+'」与财库相冲：库被冲，守财会打折，也可能存了又拿出来花——最好用定期、定投、不动产等“不容易随手取”的方式锁住。':'库没被冲，攒钱底子算稳。'):'<br>命盘里没有「'+ck+'」——也就是常说的“没有财库”。钱容易从手里过：挣得比攒得顺。攒钱别靠自觉，要靠制度（工资一到先转走一部分、定期、定投之类）。')+
     (kuOther.length?'<br>四柱地支里另有 '+kuOther.join('、')+'（辰戌丑未共 '+ku.length+' 个）：四库装的不一定是钱，也可能对应房子、长辈、证书等其他东西。':'')]);
   plain.push(['担不担得动财',(an.strong?'日主偏强，担得住财：机会来了敢接，赚到的钱也守得住一部分，属于能主动抓钱的人。':'日主偏弱，财多反而变成压力：机会在眼前容易接不住，或者为钱操心、身体被掏空。适合借力——合伙、平台、专业团队，别一个人扛太大的摊子。')]);
   plain.push(['财星是喜还是忌','<b>'+wEl+'</b> 对你是'+(fv.score>0?'<b>喜神</b>：赚钱这件事对你整体是顺的，追机会、做增收动作容易有回音。':'<b>忌神</b>：追钱容易累，钱多反成负担；先把自己的本事、身体和人脉稳住，钱才跟得上。')]);
@@ -2068,9 +2119,12 @@ function buildHealth(){
 function buildPartner(){
   const ps=state.ps,an=state.an,G=godStats(),yr=shaHit(YANGREN,'gan'),cur=state.dy.list[state.sel];
   const bj=G.cnt['比劫'],cs=G.cnt['财星'];
+  const monthRel=[];[0,2,3].forEach(i=>{const r=zhiRel(ps[1].zhi,ps[i].zhi);if(r.length)monthRel.push(...r);});
+  const peerCtx={eg:an.eg,favor:an.favor[an.eg].score,strong:an.strong,bj,cs,
+    yangren:yr.hits.length>0,monthRel,curGrp:godGroup(tenGod(an.dgan,cur.pillar.gan))};
   const plain=[
     ['比劫是什么','比劫（比肩、劫财）代表同辈、朋友、同事，也代表合伙人、竞争者。你命里比劫 <b>'+bj+'</b> 处：'+starPlaces(G,'比劫')+'。'+(bj>=3?'数量偏多：朋友多、同辈缘分重，人一多有帮衬，也容易分钱分权。':bj?'数量适中：有几位靠得住的朋友／同辈。':'比劫少：不太靠同辈，更多靠自己或长辈。')],
-    ['是助力还是消耗','比劫五行属 <b>'+an.eg+'</b>，对你是'+(an.favor[an.eg].score>0?'<b>喜神</b>：同辈和合伙人多半是来帮你的，适合团队作战、互相介绍资源。':'<b>忌神</b>：朋友多时容易分薄资源、被借钱或替人背事，合伙要先谈规则。')],
+    ['是助力还是消耗',peerAidText(peerCtx)],
     ['“比劫夺财”怎么看',cs?'财星 '+cs+' 处、比劫 '+bj+' 处：'+(bj>cs+1?'比劫明显多于财星，传统叫“比劫夺财”——赚钱机会容易被人分走，合伙、借贷、担保都要留个心眼，账目白纸黑字。':'比劫与财星数量接近，不算偏枯，正常合作即可。'):'命里财星不显，“比劫夺财”的说法不适用，注意正常人情往来即可。'],
     ['兄弟宫（月柱）','月柱 '+ps[1].gan+ps[1].zhi+' 代表兄弟、同辈和早年环境：'+palaceRelText(1)+'。羊刃查 '+yr.targets.join('')+'：'+(yr.hits.length?'入命于 '+yr.hits.join('、')+'，脾气里有股刚劲，合伙时别硬碰硬。':'未入命。')]
   ];
