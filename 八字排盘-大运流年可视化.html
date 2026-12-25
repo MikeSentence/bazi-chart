@@ -499,10 +499,13 @@ body.cal-open{overflow:hidden}
 .g-empty{text-align:center;color:var(--muted);font-size:12.5px;padding:34px 10px;line-height:2}
 .g-empty b{color:var(--ink)}
 body.glos-open{overflow:hidden}
+.glos.dragging,.glos-mask.dragging{transition:none}
+.glos-tip{display:none}
 @media(max-width:760px){
   .glos-search input{font-size:16px}
   .glos-h{padding-top:calc(12px + env(safe-area-inset-top))}
   .nav-btn{padding:0 10px 0 8px}
+  .glos-tip{display:inline}
 }
 
 /* ── sheet & footer ── */
@@ -767,7 +770,7 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
 <div class="glos-mask" id="glosMask"></div>
 <aside class="glos" id="glos" role="dialog" aria-modal="true" aria-label="命理名词解释" aria-hidden="true">
   <div class="glos-h">
-    <div><b>命理名词</b><small id="glosCount"></small></div>
+    <div><b>命理名词</b><small><span id="glosCount"></span><span class="glos-tip"> · 右滑返回</span></small></div>
     <button class="icon-btn" id="glosClose" type="button" aria-label="关闭">×</button>
   </div>
   <div class="glos-search">
@@ -2872,7 +2875,47 @@ function openGlos(on){
     if(window.matchMedia('(min-width:761px)').matches)setTimeout(()=>{try{$('glosSearch').focus();}catch(e){}},280);
   }
 }
+function initGlosSwipe(){
+  const g=$('glos'),m=$('glosMask');
+  let sx=0,sy=0,dx=0,active=false,decided=false,startT=0;
+  const mobile=()=>window.matchMedia('(max-width:760px)').matches;
+  const reset=()=>{
+    active=false;decided=false;dx=0;
+    g.classList.remove('dragging');m.classList.remove('dragging');
+    g.style.transform='';m.style.opacity='';
+  };
+  g.addEventListener('touchstart',e=>{
+    if(!mobile()||!g.classList.contains('on')||e.touches.length!==1)return;
+    const t=e.touches[0];
+    if(t.target.closest('input,textarea,select,.gs-clear'))return;
+    const cats=t.target.closest('.glos-cats');
+    if(cats&&cats.scrollLeft>0)return;
+    sx=t.clientX;sy=t.clientY;startT=Date.now();active=true;decided=false;
+  },{passive:true});
+  g.addEventListener('touchmove',e=>{
+    if(!active||e.touches.length!==1)return;
+    const t=e.touches[0],d=t.clientX-sx,dy=t.clientY-sy;
+    if(!decided){
+      if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(d)){active=false;return;}
+      if(d<=0){if(d<-12)active=false;return;}
+      if(d<Math.abs(dy)*1.15)return;
+      decided=true;g.classList.add('dragging');m.classList.add('dragging');
+    }
+    dx=d;e.preventDefault();
+    g.style.transform='translateX('+dx+'px)';
+    m.style.opacity=String(Math.max(0,1-dx/(g.offsetWidth||360)*0.9));
+  },{passive:false});
+  const finish=()=>{
+    if(!active)return;
+    const wasDrag=decided,dist=dx,fast=Date.now()-startT<260;
+    reset();
+    if(wasDrag&&(dist>Math.min(160,(g.offsetWidth||360)*0.32)||(fast&&dist>48)))openGlos(false);
+  };
+  g.addEventListener('touchend',finish,{passive:true});
+  g.addEventListener('touchcancel',finish,{passive:true});
+}
 function initGlos(){
+  initGlosSwipe();
   $('glosCats').innerHTML=GLOS_CATS.map(c=>'<button type="button" class="glos-cat" data-c="'+c+'">'+c+'</button>').join('');
   $('glosCats').querySelectorAll('.glos-cat').forEach(b=>b.onclick=()=>{glosCat=b.dataset.c;renderGlos();});
   $('glosBtn').onclick=()=>openGlos(true);
