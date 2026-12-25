@@ -259,6 +259,62 @@ body.cal-open{overflow:hidden}
 .tag.bad{background:#f9ece8;border-color:#efd5cc;color:#9b3d2e}
 .mini-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted)}
 .mini-line span{background:#f8f5ee;border-radius:5px;padding:2px 7px}
+/* ── 栏目图表：五行 / 十神 / 神煞 / 冲刑 / 扶抑 ── */
+.chart{margin-top:10px}
+.chart-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.chart-h b{font-size:12px;color:var(--ink);font-weight:700}
+.chart-h span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chart .bar-row{display:grid;grid-template-columns:56px 1fr 40px;align-items:center;gap:7px;margin:6px 0;font-size:12px}
+.chart .bar-row .bl{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.chart .bar-row .el{width:17px;height:17px;line-height:17px;font-size:10px;margin:0;flex:none}
+.chart .bar-row .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.chart .bar-row .badge{font-style:normal;font-size:9.5px;font-weight:700;padding:0 3px;border-radius:3px;line-height:1.5}
+.chart .bar-row.hi .badge{background:#f9ebe6;color:var(--red)}
+.chart .bar-row.lo .badge{background:#eef1f4;color:#5f6772}
+.chart .bar-row .bt{height:9px;background:#f2ede3;border-radius:6px;overflow:hidden;display:block}
+.chart .bar-row .bf{display:block;height:100%;border-radius:6px}
+.chart .bar-row .bv{text-align:right;font-size:11.5px;color:#5a544a;font-variant-numeric:tabular-nums}
+.chart .bar-row.hi .bv{color:var(--red);font-weight:700}
+.chart .bar-row.lo .bv{color:#5f6772;font-weight:700}
+.sha-chart{margin-top:10px}
+.sha-sum{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.sha-sum b{font-size:12px;color:var(--ink)}
+.sha-sum span{font-size:10.5px;color:var(--muted)}
+.sha-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media(max-width:760px){.sha-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:360px){.sha-grid{grid-template-columns:1fr}}
+.sha-c{border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#faf8f3;min-width:0}
+.sha-c.on{background:#fff;border-color:#d8e5dd}
+.sha-c.on.good{background:#f4faf6;border-color:#cfe4d7}
+.sha-c.on.stern{background:#fdf5f2;border-color:#efd5cc}
+.sha-c-h{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sha-c-h b{font-size:12px;color:var(--ink);display:inline-flex;align-items:center;gap:5px;min-width:0}
+.sha-c-h b i{width:7px;height:7px;border-radius:50%;flex:none;background:#c7bfb1}
+.sha-c.on .sha-c-h b i{background:var(--green)}
+.sha-c.on.stern .sha-c-h b i{background:var(--red)}
+.sha-c-h span{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.sha-c.on .sha-c-h span{color:var(--green)}
+.sha-c.on.stern .sha-c-h span{color:var(--red)}
+.sha-c-s{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clash-list{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.clash-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fdf5f2;border:1px solid #efd5cc;border-radius:9px;padding:7px 9px;font-size:12px}
+.clash-p{display:inline-flex;align-items:baseline;gap:3px;font-weight:700;color:var(--ink);white-space:nowrap}
+.clash-p small{font-size:10.5px;font-weight:500;color:var(--muted)}
+.clash-ar{color:var(--red);font-weight:700;flex:none}
+.clash-r{display:inline-flex;gap:4px;margin-left:auto}
+.clash-r .tag{background:#f9e5df;border-color:#efd5cc;color:#9b3d2e;padding:1px 6px}
+.fu-bar{margin-top:10px}
+.fu-track{display:flex;height:12px;border-radius:7px;overflow:hidden;background:#f2ede3}
+.fu-track i{display:block;height:100%}
+.fu-track .sup{background:var(--green)}
+.fu-track .drn{background:var(--red)}
+.fu-lb{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+.fu-lb .sup{color:var(--green);font-weight:700}
+.fu-lb .drn{color:var(--red);font-weight:700}
+.fav-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:9px;font-size:11px}
+.fav-row .fk{color:var(--muted)}
+.fav-row .fk:not(:first-child){margin-left:5px}
+.tag i.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
 .caution{background:#fdf4f1;border:1px solid #efd5cc;border-radius:9px;padding:9px 12px;
   font-size:12px;color:#8d4a3a;margin:10px 0}
 .subcard{margin-top:10px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:13px 14px}
@@ -1610,10 +1666,18 @@ function elRank(){
   const arr=ELS.map(e=>({e,v:state.an.w[e]})).sort((a,b)=>b.v-a.v);
   return {arr,tot:arr.reduce((x,o)=>x+o.v,0)||1,max:arr[0],min:arr[arr.length-1]};
 }
+function barChartHTML(title,rows,foot){
+  return '<div class="chart"><div class="chart-h"><b>'+title+'</b><span>'+(foot||'')+'</span></div>'+
+    rows.map(r=>'<div class="bar-row'+(r.cls?' '+r.cls:'')+'"><span class="bl">'+r.label+'</span>'+
+      '<span class="bt"><span class="bf" style="width:'+Math.max(0,r.pct).toFixed(1)+'%;background:'+r.color+'"></span></span>'+
+      '<span class="bv">'+r.val+'</span></div>').join('')+'</div>';
+}
 function elBarHTML(){
-  const {arr}=elRank(),max=arr[0].v||1;
-  return arr.map(o=>'<div class="mini-bar"><span class="nm">'+o.e+'</span><span class="tk"><span class="fl" style="display:block;width:'+
-    (o.v/max*100)+'%;background:'+ELC[o.e]+'"></span></span><span class="vl">'+o.v.toFixed(1)+'</span></div>').join('');
+  const {arr,tot}=elRank(),max=arr[0].v||1;
+  return barChartHTML('五行权重',arr.map((o,i)=>({
+    label:'<i class="el m-'+o.e+'">'+o.e+'</i>'+(i===0?'<em class="badge">旺</em>':(i===arr.length-1?'<em class="badge">弱</em>':'')),
+    pct:o.v/max*100,color:ELC[o.e],val:o.v.toFixed(1),cls:i===0?'hi':(i===arr.length-1?'lo':'')
+  })),'合计 '+tot.toFixed(1));
 }
 function favText(){const f=state.an.favor;return {likes:ELS.filter(e=>f[e].score>0),avoids:ELS.filter(e=>f[e].score<0)};}
 function palaceRelText(i){
@@ -1677,7 +1741,49 @@ function plainBox(title,items){
   return '<div class="plain"><div class="plain-h">'+title+'</div><ul>'+
     items.map(x=>'<li>'+(Array.isArray(x)?'<b>'+x[0]+'</b>：'+x[1]:x)+'</li>').join('')+'</ul></div>';
 }
-function grpTags(G){return '<div class="kv">'+GRPKEYS.map(k=>'<span class="tag">'+k+' '+G.cnt[k]+'</span>').join('')+'</div>';}
+const EL_SHENG={'木':'火','火':'土','土':'金','金':'水','水':'木'};
+const EL_KE={'木':'土','火':'金','土':'水','金':'木','水':'火'};
+const EL_GEN={'木':'水','火':'木','土':'火','金':'土','水':'金'};
+const EL_CTRL={'木':'金','火':'水','土':'木','金':'火','水':'土'};
+function godBarHTML(G){
+  const eg=state.an.eg;
+  const map={'比劫':eg,'食伤':EL_SHENG[eg],'财星':EL_KE[eg],'官杀':EL_CTRL[eg],'印星':EL_GEN[eg]};
+  const max=Math.max(1,...GRPKEYS.map(k=>G.cnt[k]));
+  const total=GRPKEYS.reduce((a,k)=>a+G.cnt[k],0);
+  return barChartHTML('十神分布',GRPKEYS.map(k=>({
+    label:'<i class="dot" style="background:'+ELC[map[k]]+'"></i>'+k,
+    pct:G.cnt[k]/max*100,color:ELC[map[k]],val:G.cnt[k]+' 处',
+    cls:G.cnt[k]===max?'hi':''
+  })),'天干＋地支藏干共 '+total+' 处');
+}
+function grpTags(G){return godBarHTML(G);}
+function shaChartHTML(shas){
+  const hit=shas.filter(s=>s.r.hits.length).length;
+  return '<div class="sha-chart"><div class="sha-sum"><b>神煞入命图 · '+hit+' / '+shas.length+'</b>'+
+    '<span>按年干／日干、年支／日支查</span></div><div class="sha-grid">'+shas.map(s=>{
+    const tone=STAR_TONE[s.name]||(s.name.indexOf('桃花')===0?'neutral':'good'),on=s.r.hits.length>0;
+    const cls='sha-c'+(on?' on '+(tone==='stern'?'stern':(tone==='good'?'good':'')):'');
+    return '<div class="'+cls+'"><div class="sha-c-h"><b><i></i>'+s.name+'</b><span>'+(on?'入命':'未入命')+'</span></div>'+
+      '<div class="sha-c-s">'+(on?s.r.hits.join('、'):'—')+' · 查 '+s.r.targets.join('')+'</div></div>';
+  }).join('')+'</div></div>';
+}
+function clashChartHTML(clash){
+  if(!clash.length)return '<div class="caution" style="background:#f4faf6;border-color:#cfe4d7;color:#2f6a4e">四支之间无明显冲刑，原局相对平稳</div>';
+  return '<div class="clash-list">'+clash.map(c=>'<div class="clash-row">'+
+    '<span class="clash-p"><small>'+c.an+'支</small>'+c.az+'</span>'+
+    '<span class="clash-ar">⇄</span>'+
+    '<span class="clash-p"><small>'+c.bn+'支</small>'+c.bz+'</span>'+
+    '<span class="clash-r">'+c.rels.map(r=>'<span class="tag">'+r+'</span>').join('')+'</span>'+
+    '</div>').join('')+'</div>';
+}
+function supportBarHTML(an,f){
+  const s=an.support,d=an.drain,t=s+d||1,ps=s/t*100;
+  return '<div class="fu-bar"><div class="chart-h"><b>扶抑对比</b><span>'+(an.strong?'扶大于抑 · 偏强':'抑大于扶 · 偏弱')+'</span></div>'+
+    '<div class="fu-track"><i class="sup" style="width:'+ps.toFixed(1)+'%"></i><i class="drn" style="width:'+(100-ps).toFixed(1)+'%"></i></div>'+
+    '<div class="fu-lb"><span class="sup">扶（印比）'+s.toFixed(1)+'</span><span class="drn">抑（财官食伤）'+d.toFixed(1)+'</span></div>'+
+    '<div class="fav-row"><span class="fk">喜</span>'+f.likes.map(e=>'<span class="tag good"><i class="dot" style="background:'+ELC[e]+'"></i>'+e+'</span>').join('')+
+    '<span class="fk">忌</span>'+f.avoids.map(e=>'<span class="tag bad"><i class="dot" style="background:'+ELC[e]+'"></i>'+e+'</span>').join('')+'</div></div>';
+}
 function starPlaces(G,grp){
   const a=G.places.filter(x=>x.grp===grp);
   return a.length?a.map(x=>x.w+x.g+'（'+x.god+'）').join('、'):'命局未见';
@@ -1920,9 +2026,9 @@ function buildCharacter(){
       '，传统上代表较内在的反应模式；月令 '+ps[1].zhi+' 更像外在环境给的底色。</p>');
   const b2=box('十神倾向',top+' 最旺',
     '<p>'+GROUP_NATURE[top]+'。</p>'+grpTags(G)+elBarHTML());
-  const shaBox='<div class="topic-box" style="margin-top:14px"><h3>神煞与五行偏枯</h3><p class="note-small">'+
-    shas.map(s=>s.name+'：'+(s.r.hits.length?s.r.hits.join('、'):'未入命')+'（查 '+s.r.targets.join('')+'）').join('<br>')+
-    '</p><p>五行最旺 '+r.max.e+'、最弱 '+r.min.e+'；偏旺偏弱只说明命局里这五行权重相对失衡，不等于性格缺陷。</p></div>';
+  const shaBox='<div class="topic-box" style="margin-top:14px"><h3>神煞与五行偏枯</h3>'+
+    shaChartHTML(shas)+
+    '<p class="note-small">五行最旺 '+r.max.e+'、最弱 '+r.min.e+'；偏旺偏弱只说明命局里这五行权重相对失衡，不等于性格缺陷。</p></div>';
   const table=YT('未来 12 年 · 情绪与节奏','“引动”列标出倾向分两端（顺／压力），以及流年支引动日支的年份——日支是内心和夫妻宫，被引动时情绪和关系更容易起波动。',o=>{
     const t=[];if(o.score>=1)t.push('顺');if(o.score<=-1)t.push('压力');
     if(o.rels.some(x=>x.w==='日支'))t.push('日支被引');return t;});
@@ -1931,25 +2037,25 @@ function buildCharacter(){
 function buildHealth(){
   const ps=state.ps,an=state.an,r=elRank(),clash=[];
   for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
-    const rel=zhiRel(ps[i].zhi,ps[j].zhi);
-    if(rel.some(x=>x==='冲'||x==='刑'||x==='自刑'))
-      clash.push(PNAMES[i]+'支'+ps[i].zhi+' 与 '+PNAMES[j]+'支'+ps[j].zhi+'：'+rel.join('、'));
+    const rel=zhiRel(ps[i].zhi,ps[j].zhi),hit=rel.filter(x=>x==='冲'||x==='刑'||x==='自刑');
+    if(hit.length)clash.push({an:PNAMES[i],az:ps[i].zhi,bn:PNAMES[j],bz:ps[j].zhi,rels:hit,
+      text:PNAMES[i]+'支'+ps[i].zhi+' 与 '+PNAMES[j]+'支'+ps[j].zhi+'：'+rel.join('、')});
   }
   const f=favText();
   const plain=[
     ['怎么看这部分','传统命理把五行和身体部位对应起来（叫“类象”）。这不是体检报告，只提示能量偏向哪个方向，供作息、饮食、情绪管理做参考。'],
     ['偏旺的五行','<b>'+r.max.e+'</b> 最旺（'+r.max.v.toFixed(1)+'）→ 对应'+EL_INFO[r.max.e].organ+'：这方面能量偏多，传统上提示容易“用过头”，日常注意别熬夜、别把情绪绷太满。'],
     ['偏弱的五行','<b>'+r.min.e+'</b> 最弱（'+r.min.v.toFixed(1)+'）→ 对应'+EL_INFO[r.min.e].organ+'：这方面相对需要照顾，规律作息、别过度消耗，比什么补品都实在。'],
-    ['原局冲刑',clash.length?'地支有 '+clash.length+' 组冲／刑：'+clash.join('；')+'。取象上代表身体或情绪容易“较劲”的地方，是一种提醒，不是疾病预测。':'四支之间没有明显冲刑，原局相对平稳。'],
+    ['原局冲刑',clash.length?'地支有 '+clash.length+' 组冲／刑：'+clash.map(c=>c.text).join('；')+'。取象上代表身体或情绪容易“较劲”的地方，是一种提醒，不是疾病预测。':'四支之间没有明显冲刑，原局相对平稳。'],
     ['未来 12 年怎么看','表格里“冲刑”只标出流年地支与原局四支发生冲、刑、自刑的年份，提示多留意节奏和休息，不代表会生病。']
   ];
   const b1=box('五行偏枯','最旺 '+r.max.e+' / 最弱 '+r.min.e,
     elBarHTML()+'<p>传统类象：'+r.max.e+'→'+EL_INFO[r.max.e].organ+'；'+r.min.e+'→'+EL_INFO[r.min.e].organ+
       '。偏旺偏弱只表示命局里这五行权重相对失衡。</p>');
   const b2=box('冲刑与日主','原局冲刑 '+clash.length+' 组',
-    '<p>'+(clash.length?clash.join('；'):'四支之间无明显冲刑')+'。</p>'+
-    '<p>日主 '+an.dgan+'（'+an.eg+'）'+(an.strong?'偏强':'偏弱')+'，扶抑 '+an.support.toFixed(1)+' : '+an.drain.toFixed(1)+
-      '；喜 '+f.likes.join('、')+'、忌 '+f.avoids.join('、')+'。</p>');
+    clashChartHTML(clash)+supportBarHTML(an,f)+
+    '<p class="note-small">日主 '+an.dgan+'（'+an.eg+'）'+(an.strong?'偏强':'偏弱')+
+      '；冲刑取象上代表身体或情绪容易“较劲”的地方，只是提醒，不是疾病预测。</p>');
   const warn='<div class="caution">文化类象 · 非医学判断，不能替代体检与就医</div>';
   const table=YT('未来 12 年 · 冲刑年份','“冲刑”列标出流年支与原局四支相冲、相刑或自刑的年份；“压力”列标出倾向分偏低的年份。只是传统取象里的“留意节奏”，不是健康预测。',o=>{
     const t=[];if(o.rels.some(x=>x.r.some(v=>v==='冲'||v==='刑'||v==='自刑')))t.push('冲刑');
