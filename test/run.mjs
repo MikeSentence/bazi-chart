@@ -14,6 +14,7 @@ const SUITES = [
   ['history', './history.test.mjs'],
   ['manage', './history-manage.test.mjs'],
   ['ui', './ui.test.mjs'],
+  ['age', './age.test.mjs'],
 ];
 const only = process.argv.slice(2);
 const picked = only.length ? SUITES.filter(([n]) => only.includes(n)) : SUITES;

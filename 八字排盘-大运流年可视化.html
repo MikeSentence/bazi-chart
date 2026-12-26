@@ -1719,7 +1719,7 @@ function renderTimeline(){
 function renderDayunFocus(){
   const d=state.dy.list[state.sel];if(!d)return;
   const a=civilFromJD(d.start).y;
-  $('dayunFocus').innerHTML='<span class="dyf-tag">所选大运 · '+a+'–'+(a+9)+'</span>'+dyPlain(d);
+  $('dayunFocus').innerHTML='<span class="dyf-tag">所选大运 · '+a+'–'+(a+9)+'</span>'+dyPlain(d,true);
   linkifyTerms($('dayunFocus'));
 }
 function chooseDayun(i){
@@ -1736,21 +1736,44 @@ function applySelection(y){
   renderTrend();
   if(state.sel!==prevSel){renderTimeline();renderDayunFocus();}
 }
-function yearTopic(g){
-  const grp=godGroup(g);
-  return {
+function yearTopic(g,stage){
+  const ADULT={
     '比劫':'比劫主同辈：朋友、同事、合伙、竞争的事变多，适合靠团队和自己顶上去，也要留意分钱、分功。',
     '食伤':'食伤主表达与产出：想法多、想学东西、想做作品或副业，适合展示、创作、学技能；容易坐不住、说话直。',
     '财星':'财星主钱和现实回报：收入、项目、花销、现实安排的权重上升，适合踏实做业绩，别把摊子铺太大。',
     '官杀':'官杀主职位与压力：工作责任、考核、规章、上级的要求变多，是承担和升迁并存的年份，扛住就上台阶。',
     '印星':'印星主学习与庇护：适合考证、进修、文书、安顿住处，也容易得到长辈或上级的照顾与提点。'
-  }[grp]||'';
+  };
+  const CHILD={
+    '比劫':'这年跟小伙伴、同学玩在一起的时间多，也容易争抢或闹小别扭，学会轮流和商量就顺了。',
+    '食伤':'这年好奇心重、话多、爱画画做手工，适合多读书多做手工，也容易坐不住。',
+    '财星':'这年对零花钱、零食、玩具这些实物更在意，家里给固定零花和清楚的约定，帮ta建立分寸。',
+    '官杀':'这年学校的规矩、老师的要求或大人的管教会变多，别用吓唬，讲清道理和后果ta更配合。',
+    '印星':'这年读书、听故事、学才艺吸收快，也容易得到长辈和老师的照顾，适合养成阅读习惯。'
+  };
+  const STUDENT={
+    '比劫':'这年同学、朋友的影响变大，适合组队学习或一起运动，也要留意攀比和分心。',
+    '食伤':'这年适合参加写作、科创、艺术、演讲等能展示想法的活动，别把时间全耗在刷题上。',
+    '财星':'这年更看重分数、名次和实打实的进步，定小目标、按周复盘比空想有用。',
+    '官杀':'这年考试、升学或纪律要求带来的压力偏大，扛住的同时要把作息和情绪照顾好。',
+    '印星':'这年读书吸收快，也容易遇到愿意提点的老师，适合打基础、补短板。'
+  };
+  const map=stage==='child'?CHILD:(stage==='student'?STUDENT:ADULT);
+  return map[godGroup(g)]||'';
 }
-function zhiRelPhrase(r,who){
-  const parts=[],has=k=>r.indexOf(k)>=0;
+function yearStageOf(y){
+  const age=y-(state.birth?state.birth.y:y);
+  return age<12?'child':(age<18?'student':'adult');
+}
+function zhiRelPhrase(r,who,stage){
+  const minor=stage&&stage!=='adult',parts=[],has=k=>r.indexOf(k)>=0;
   if(has('冲'))parts.push('与'+who+'相冲，这一块容易变动、拉扯，计划赶不上变化');
-  if(has('合'))parts.push('与'+who+'相合，这一块容易有合作、牵线或新的牵绊');
-  if(has('刑'))parts.push('与'+who+'相刑，这一块容易反复、内耗，事情拖得久');
+  if(has('合'))parts.push(minor
+    ?'与'+who+'相合，这一块容易走近、合得来，也会多一点牵绊'
+    :'与'+who+'相合，这一块容易有合作、牵线或新的牵绊');
+  if(has('刑'))parts.push(minor
+    ?'与'+who+'相刑，这一块容易反复、别扭，事情拖得久'
+    :'与'+who+'相刑，这一块容易反复、内耗，事情拖得久');
   if(has('自刑'))parts.push('与'+who+'自刑，容易自己跟自己较劲、想太多');
   if(has('伏吟'))parts.push('与'+who+'伏吟（同支重现），这一块的事会重复出现或要返工');
   return parts.join('；');
@@ -1759,20 +1782,46 @@ function yearNarrativeHTML(y){
   const {ps,dy,an}=state,yp=yearPillar(y),d=dy.list[findDayun(dy,y)],s=yearScore(y,ps,d,an);
   const dg=ps[2].gan,gG=tenGod(dg,yp.gan),zG=tenGod(dg,HIDDEN[yp.zhiIdx][0]);
   const gEl=GAN_EL[yp.ganIdx],zEl=ZHI_EL[yp.zhiIdx],gf=an.favor[gEl],zf=an.favor[zEl];
-  const t=s>=.8?'顺':(s<=-.8?'压力':'平');
-  const tend=t==='顺'?'整体偏顺：今年的五行和关系更合你的喜用，适合主动推进、谈合作、争取机会。':
-    t==='压力'?'整体偏压力：今年的环境和你的喜用不太合拍，容易事多、反复、消耗大，宜守成、少做高风险决定。':
-    '整体偏平：有顺有逆，关键看具体事情怎么把握。';
+  const stage=yearStageOf(y),t=s>=.8?'顺':(s<=-.8?'压力':'平');
+  const TEND={
+    adult:{
+      '顺':'整体偏顺：今年的五行和关系更合你的喜用，适合主动推进、谈合作、争取机会。',
+      '压力':'整体偏压力：今年的环境和你的喜用不太合拍，容易事多、反复、消耗大，宜守成、少做高风险决定。',
+      '平':'整体偏平：有顺有逆，关键看具体事情怎么把握。'
+    },
+    child:{
+      '顺':'整体偏顺：今年的环境更合你的喜用，学习、相处或家里安排的事更容易顺手，适合多尝试新东西。',
+      '压力':'整体偏压力：容易分心、闹脾气或小病小痛，先把作息和情绪托稳，别安排太多新任务。',
+      '平':'整体偏平：有顺有逆，按平时的节奏来，关键看具体事情怎么引导。'
+    },
+    student:{
+      '顺':'整体偏顺：今年的五行和关系更合你的喜用，适合主动报名、给自己定个能完成的小目标。',
+      '压力':'整体偏压力：容易烦躁、分心或考前后紧张，宜把目标拆小，先把睡眠和复习节奏稳住。',
+      '平':'整体偏平：有顺有逆，按自己的节奏走，别被一次考试或比较打乱。'
+    }
+  }[stage];
+  const tend=TEND[t];
   const favTxt=f=>f.score>0?'是你的喜神，加分':(f.score<0?'是你的忌神，减分':'五行中性');
-  const ctx={年:'家里、长辈与外部环境',月:'工作环境、同辈与收入来源',日:'感情、伴侣与自己的心态',时:'子女、计划与后续安排'};
+  const CTX={
+    adult:{'年':'家里、长辈与外部环境','月':'工作环境、同辈与收入来源','日':'感情、伴侣与自己的心态','时':'子女、计划与后续安排'},
+    child:{'年':'家里、长辈与外部环境','月':'学校、老师与同龄小伙伴','日':'自己的心情和日常作息','时':'兴趣、玩耍与生活安排'},
+    student:{'年':'家里、长辈与外部环境','月':'学校、班级与升学环境','日':'自己的心态与同学关系','时':'兴趣、考试与后续规划'}
+  }[stage];
   const rels=[];
-  ps.forEach((p,i)=>{const r=zhiRel(yp.zhi,p.zhi);if(r.length)rels.push(zhiRelPhrase(r,PNAMES[i]+'支'+p.zhi+'（'+ctx[PNAMES[i]]+'）'));});
-  const dr=zhiRel(yp.zhi,d.pillar.zhi);if(dr.length)rels.push(zhiRelPhrase(dr,'大运'+d.pillar.zhi+'（当前十年大环境）'));
+  ps.forEach((p,i)=>{const r=zhiRel(yp.zhi,p.zhi);if(r.length)rels.push(zhiRelPhrase(r,PNAMES[i]+'支'+p.zhi+'（'+CTX[PNAMES[i]]+'）',stage));});
+  const dr=zhiRel(yp.zhi,d.pillar.zhi);if(dr.length)rels.push(zhiRelPhrase(dr,'大运'+d.pillar.zhi+'（这十年大环境）',stage));
   let relText=rels.length?rels.join('；')+'。':'与原局四柱及当前大运地支没有明显冲合刑害，主要就体现为这一年的十神主题。';
-  if(ganRel(dg,yp.gan).indexOf('合')>=0)relText='流年天干 '+yp.gan+' 与日主 '+dg+' 相合，容易被人情、合作或感情牵住注意力。'+relText;
-  const topicB=godGroup(zG)!==godGroup(gG)?'<br>地支还带「'+zG+'」：'+yearTopic(zG):'';
+  if(ganRel(dg,yp.gan).indexOf('合')>=0){
+    const heTxt=stage==='adult'
+      ?'流年天干 '+yp.gan+' 与日主 '+dg+' 相合，容易被人情、合作或感情牵住注意力。'
+      :(stage==='child'
+        ?'流年天干 '+yp.gan+' 与日主 '+dg+' 相合，这年容易跟长辈、老师或小伙伴特别亲近，也容易心软被同伴带着走。'
+        :'流年天干 '+yp.gan+' 与日主 '+dg+' 相合，这年人缘好，容易被同学或老师拉进活动，也要自己安排好时间。');
+    relText=heTxt+relText;
+  }
+  const topicB=godGroup(zG)!==godGroup(gG)?'<br>地支还带「'+zG+'」：'+yearTopic(zG,stage):'';
   return '<p><b>干支拆开看：</b>流年 '+yp.gan+yp.zhi+'，天干 '+yp.gan+' 为「'+gG+'」（'+gEl+'，'+favTxt(gf)+'）；地支 '+yp.zhi+' 本气为「'+zG+'」（'+zEl+'，'+favTxt(zf)+'）。</p>'+
-    '<p><b>十神主题：</b>'+yearTopic(gG)+topicB+'</p>'+
+    '<p><b>十神主题：</b>'+yearTopic(gG,stage)+topicB+'</p>'+
     '<p><b>与原局／大运的关系：</b>'+relText+'</p>'+
     '<p><b>倾向（'+t+' '+s.toFixed(2)+'）：</b>'+tend+'</p>';
 }
@@ -1799,7 +1848,7 @@ function specialNarrativeHTML(){
     '天干另有 '+tgans+'。加权扶抑约 '+an.support.toFixed(1)+' : '+an.drain.toFixed(1)+'，判为'+(an.strong?'偏强':'偏弱')+
     '，喜 '+likes.join('、')+'，忌 '+avoids.join('、')+'。'+(pats.length?'<br><b>组合：</b>'+pats[0][0]+'——'+pats[0][1]:'')+'</p>'+
     '<p><b>大运：</b>年干 '+ps[0].gan+'（'+(YANG[ps[0].ganIdx]?'阳':'阴')+'）、'+(gender==='male'?'男':'女')+'命，'+(dy.forward?'顺排':'逆排')+'：'+seq+
-    '。当前正走 <b>'+cur.pillar.gan+cur.pillar.zhi+' 运</b>：'+dyPlain(cur)+'</p>'+
+    '。当前正走 <b>'+cur.pillar.gan+cur.pillar.zhi+' 运</b>：'+dyPlain(cur,true)+'</p>'+
     '<p><b>近三年：</b>'+near+'以上为取象推演，不是定数。</p></div>';
 }
 function renderTrend(){
@@ -1894,7 +1943,7 @@ function renderDetail(){
   const gr=ganRel(ps[2].gan,yp.gan);if(gr.includes('合'))rels.push('<span class="tag good">日主合 '+yp.gan+'</span>');
   const t=s>=.8?'顺':(s<=-.8?'压力':'平');
   $('detail').innerHTML='<div><div class="big">'+yp.gan+yp.zhi+'</div>'+
-    '<div class="kv"><span class="tag">'+y+' 流年</span></div>'+
+    '<div class="kv"><span class="tag">'+y+' 流年</span>'+(state.birth?'<span class="tag">约 '+(y-state.birth.y)+' 岁</span>':'')+'</div>'+
     '<div class="kv"><span class="tag">'+elSpan(GAN_EL[yp.ganIdx])+tenGod(ps[2].gan,yp.gan)+'</span>'+
     '<span class="tag">'+elSpan(ZHI_EL[yp.zhiIdx])+tenGod(ps[2].gan,HIDDEN[yp.zhiIdx][0])+'</span></div></div>'+
     '<div><h3>'+y+' 年 <span class="tag '+(t==='顺'?'good':t==='压力'?'bad':'')+'">'+t+' '+s.toFixed(2)+'</span>'+
@@ -2151,20 +2200,73 @@ const GOD_DAYUN={
   '偏印':{f:'这十年适合往深里钻一门技术：冷门专业、技术研发、小众领域容易做出别人替代不了的本事。',u:'这十年容易想得多、跟人疏：闷头琢磨自己的事，人情往来少了，机会和消息也容易跟着变少。'}
 };
 function ageStageLabel(age){
-  if(age<7)return '学龄前，主要受家里氛围影响';
-  if(age<18)return '读书阶段，学习环境和师长最要紧';
+  if(age<12)return '童年阶段，主要受家里和学校环境影响';
+  if(age<18)return '读书阶段，学习环境、师长和同学最要紧';
   if(age<28)return '刚出校门那几年，第一份工作、恋爱和离开家';
   if(age<38)return '立业成家那几年，事业定型、置产或组建小家庭';
   if(age<48)return '中年扛事那几年，上有老下有小、两头都要顾';
   if(age<58)return '收束转型那几年，节奏往回收、身体开始记账';
   return '晚年，重心转向家庭和兴趣';
 }
-function dyPlain(d,withAge){
-  const an=state.an,ps=state.ps,g=tenGod(an.dgan,d.pillar.gan),el=GAN_EL[d.pillar.ganIdx],fv=an.favor[el];
-  const idx=state.dy.list.indexOf(d),a0=idx>=0?state.dy.startYears+idx*10:state.dy.startYears;
-  const yrTxt=withAge?('大概 <b>'+Math.round(a0)+'–'+Math.round(a0+10)+' 岁</b>（'+ageStageLabel(a0+5)+'）：'):'';
-  const gLine=(GOD_DAYUN[g]||GOD_DAYUN['比肩'])[fv.score>0?'f':'u'];
-  const z=d.pillar.zhi,rz=zhiRel(z,ps[2].zhi),rm=zhiRel(z,ps[1].zhi),ry=zhiRel(z,ps[0].zhi),dayHe=pairIn(an.dgan,d.pillar.gan,GANHE);
+function dayunStartAge(d){
+  const idx=state.dy.list.indexOf(d);
+  return idx>=0?state.dy.startYears+idx*10:state.dy.startYears;
+}
+function dayunStageOf(d){
+  const mid=dayunStartAge(d)+5;
+  return mid<12?'child':(mid<18?'student':'adult');
+}
+/* 童年阶段（中点 < 12 岁）：只写家里氛围、玩伴、好奇心、作息与安全感，不出现工资/客户/单位/婚恋 */
+const GOD_DY_CHILD={
+  '比肩':{f:'这十年孩子主意正、爱跟同龄人玩，和小朋友一起搭积木、做游戏时最来劲；家里给一点自己拿主意的空间，比全程替ta安排好更能长本事。',u:'这十年孩子容易跟同龄人较劲、谁都不服谁，玩具和规则常要争一争；大人别急着判对错，教ta轮流和商量就顺了。'},
+  '劫财':{f:'这十年孩子活泼好动、朋友多，出门跑跳、参加集体活动都很放得开；家里把安全边界和规矩先说清，ta的冲劲就变成胆量。',u:'这十年孩子精力旺、脾气也来得快，容易跟小伙伴争抢或冲动；多给户外活动和固定作息，把火气泄掉一半。'},
+  '食神':{f:'这十年孩子嘴甜、爱说爱画，对吃和好玩的东西敏感；多给阅读、绘画、音乐一类的兴趣空间，耐心听ta讲自己的小世界。',u:'这十年孩子容易贪玩贪嘴、想舒服不想动；作息和屏幕时间要大人帮着定，别让「再玩一会儿」变成长拖。'},
+  '伤官':{f:'这十年孩子脑子快、爱问为什么，点子多也爱表现；家里多接住ta的奇思妙想，少用「别问那么多」堵回去。',u:'这十年孩子脾气直、爱顶嘴，越硬管越拧；讲清规则和后果，给ta留下说理的空间，比压服更管用。'},
+  '正财':{f:'这十年家里花钱有计划、生活节奏稳，孩子对规则和零花钱敏感；从小给固定零花钱和家务分工，会让ta很有安全感。',u:'这十年家里容易为开销和预算操心，孩子也会感受到大人在钱上的紧张；别把压力转成唠叨，稳定的作息和清楚的约定更安孩子的心。'},
+  '偏财':{f:'这十年孩子大方、好奇外面世界，见人多、出去玩的经历让ta眼界开；家里多带ta出门见世面，兴趣班选体验感强的更对味。',u:'这十年孩子容易被新鲜玩具和零食吸引、花钱没数；提前约定「一次只买一样、超预算就等下次」，帮ta练出选择力。'},
+  '正官':{f:'这十年孩子听话守规矩，在意老师和大人的表扬；把规则定清楚、多说肯定，ta会做得让你省心。',u:'这十年孩子容易怕出错、被批评后缩手缩脚；大人少用吓唬和比较，多给试错和鼓励，规矩要讲清但别太苛。'},
+  '七杀':{f:'这十年孩子好胜、遇到有挑战的事反而来劲；给ta合适的比赛和目标，把好胜心用在正处，别总跟别人家孩子比。',u:'这十年孩子容易紧张、敏感、睡不安稳，遇到大声斥责会硬扛；家里先给足安全感和陪伴，节奏放慢一点，别把日程排太满。'},
+  '正印':{f:'这十年孩子被长辈疼、恋家，爱听故事爱看书，学习吸收快；家里保持安静稳定的学习角，多陪ta读绘本讲故事。',u:'这十年孩子容易依赖大人、什么都等安排，舒服的环境待久了不愿迈出去；多给ta自己动手的小任务，从小事培养独立。'},
+  '偏印':{f:'这十年孩子想法独特，喜欢一个人琢磨积木、画画或冷门兴趣；别嫌ta「不合群」，给ta独处的角落，也帮ta找到同好小伙伴。',u:'这十年孩子容易闷着不说、有时挑食或睡眠浅；大人多主动陪ta聊聊天，别逼ta立刻合群，先做ta愿意说话的听众。'}
+};
+/* 读书阶段（中点 12–17 岁）：围绕学校、老师、同学、考试、兴趣与自律 */
+const GOD_DY_STUDENT={
+  '比肩':{f:'这十年孩子在同龄人里找自己的位置，同学、朋友对ta影响大，也适合一起学习一起练；给点自我安排的空间，ta会更服气自己的选择。',u:'这十年容易和同学攀比、较劲，别人有的自己也想要；教ta把注意力放回自己的进步，交朋友重质量不重数量。'},
+  '劫财':{f:'这十年人际活跃、活动多，体育、社团、集体活动都容易出彩；圈子热闹时提醒ta自己真正的目标，别光顾着合群。',u:'这十年朋友带来的热闹多，也容易被拉去凑局、分心；让孩子学会说不，主课时间和底线先守住。'},
+  '食神':{f:'这十年学习状态松弛，有兴趣就学得进去，喜欢的科目容易出成绩；多给阅读、艺术或动手类空间，别把时间排得太死。',u:'这十年容易图轻松、拖延，作业总想等会儿再做；帮ta把任务拆小、设个每天固定的学习时段，状态会稳起来。'},
+  '伤官':{f:'这十年脑子灵、点子多，适合科创、写作、竞赛、演讲这类能表达创意的方向；老师家长多认可ta的想法，少拿标准答案框住。',u:'这十年容易嫌课业无聊、和老师顶牛，上课爱接话；把聪明用在解题和作品上，有不满私下说，别在课堂上硬碰。'},
+  '正财':{f:'这十年学习务实，目标一清楚就肯下功夫，成绩靠日积月累往上走；家长或老师给明确的小目标，比讲大道理有用。',u:'这十年容易为分数和名次焦虑，觉得付出与回报不对等；先帮ta稳住节奏和方法，别只盯着名次起伏。'},
+  '偏财':{f:'这十年兴趣广泛，社团、竞赛、跨学科活动容易打开眼界；多接触不同学科和领域，越早发现兴趣越省力。',u:'这十年容易三心二意、开一堆兴趣又换，时间精力被摊薄；每学期选一两个重点，其他当调剂。'},
+  '正官':{f:'这十年守纪律、有责任心，容易被老师选作班干部；家里多尊重ta的自律，别用查岗代替信任。',u:'这十年容易给自己压力过大，怕考不好、怕让老师失望；先接住情绪再谈目标，考试前帮ta把作息和复习计划理清。'},
+  '七杀':{f:'这十年抗压能力强，面对大考、竞赛、答辩这类场合反而能逼出状态；适当挑战有益，别把每一次目标都定成唯一出路。',u:'这十年压力感偏重，容易熬夜、焦虑、考前一崩；大人少施压多陪伴，帮ta把大目标拆小，身体和睡眠放第一位。'},
+  '正印':{f:'这十年读书运好，老师愿意带、书也读得进去，文科或理论类底子容易打牢；保持规律阅读和学习环境，成绩会慢慢拉开。',u:'这十年容易依赖老师家长推着走，环境一变就松劲；给ta固定的自学时间，让ta学会自己整理笔记和检查。'},
+  '偏印':{f:'这十年适合钻一门有门槛的兴趣或科目，编程、创作、研究型竞赛容易走远；别因为小众就劝退，给ta坚持的条件。',u:'这十年容易偏科、爱沉迷自己的小世界，和同学话少；大人别硬掰，先认可ta的兴趣，再把基础科目定个保底线。'}
+};
+function dyRelation(d,stage){
+  const ps=state.ps,z=d.pillar.zhi,an=state.an;
+  const rz=zhiRel(z,ps[2].zhi),rm=zhiRel(z,ps[1].zhi),ry=zhiRel(z,ps[0].zhi),dayHe=pairIn(an.dgan,d.pillar.gan,GANHE);
+  if(stage==='child'){
+    let rel='大运地支 '+z+' 跟你四柱地支没有正面冲撞：这十年环境相对平稳，变化更多取决于家里怎么安排和ta自己的性子。';
+    if(rz.indexOf('冲')>=0)rel='大运地支 '+z+' 冲你的日支（内心和日常环境）：这十年搬家、换学校或作息变动的可能性大，孩子对氛围敏感，家里多给稳定感和陪伴。';
+    else if(rz.indexOf('合')>=0)rel='大运地支 '+z+' 合住你的日支：这十年容易跟某位家人、老师或要好的小伙伴特别亲近，被照顾得多，也会有点黏人。';
+    else if(rz.some(r=>r==='刑'||r==='自刑'))rel='大运地支 '+z+' 跟你日支相刑：这十年心思偏敏感、容易跟自己较劲，小事也往心里去；多带ta运动、把话说开，别让情绪憋着。';
+    else if(rm.indexOf('冲')>=0)rel='大运地支 '+z+' 冲你的月支（成长环境）：换班、转学、换老师或家里搬动的可能性高，提前带ta熟悉新环境、留一两个熟悉的小伙伴。';
+    else if(rm.indexOf('合')>=0)rel='大运地支 '+z+' 合你的月支（成长环境）：在学校或兴趣班里容易融进固定的小圈子，跟老师同学相处偏稳，环境给的支持多。';
+    else if(ry.indexOf('冲')>=0)rel='大运地支 '+z+' 冲你的年支（家里与长辈）：家里搬迁、长辈工作或健康变化会分掉不少精力，孩子对家里的气氛很敏感，大人尽量别在ta面前着急。';
+    if(dayHe)rel+='大运天干还与你的日主相合：容易讨长辈老师喜欢、得到照顾，也容易心软被人带着走，教ta学会拒绝和说出自己的想法。';
+    return rel;
+  }
+  if(stage==='student'){
+    let rel='大运地支 '+z+' 跟你四柱地支没有正面冲撞：环境相对平稳，学什么、怎么安排时间，更多由你自己的选择决定。';
+    if(rz.indexOf('冲')>=0)rel='大运地支 '+z+' 冲你的日支（内心与日常）：这十年换学校、换住处或情绪起伏会多一些，遇事先稳住作息和心态，再一件件理事情。';
+    else if(rz.indexOf('合')>=0)rel='大运地支 '+z+' 合住你的日支：这十年容易交到很铁的同学朋友，或遇到特别投缘的老师，有同伴带着更愿意往前走。';
+    else if(rz.some(r=>r==='刑'||r==='自刑'))rel='大运地支 '+z+' 跟你日支相刑：这十年心思变重、容易多虑，跟同学或家人闹别扭后习惯自己消化；把话说开比闷着强。';
+    else if(rm.indexOf('冲')>=0)rel='大运地支 '+z+' 冲你的月支（学校与班级）：换班、转学、换老师或学习环境变动的可能性大，适应期别急着比较成绩，先把节奏找回来。';
+    else if(rm.indexOf('合')>=0)rel='大运地支 '+z+' 合你的月支（学校与班级）：容易在班级、社团或竞赛队里找到固定位置，被老师同学认可，合得来的圈子会帮到你。';
+    else if(ry.indexOf('冲')>=0)rel='大运地支 '+z+' 冲你的年支（家庭与长辈）：家里搬家、长辈状态或经济安排的变化会牵扯精力，和家里把话说明白，别自己扛着。';
+    if(dayHe)rel+='大运天干还与你的日主相合：人缘好，老师和同学容易主动找你，也容易被朋友一叫就走神；学会自己排优先级。';
+    return rel;
+  }
   let rel='这步运的地支 '+z+' 跟你四柱地支没有正面冲撞：变与不变多半是你自己拿的主意。';
   if(rz.indexOf('冲')>=0)rel='大运地支 '+z+' 正面冲你的日支（伴侣、内心、住处）：十年里居住、工作、感情至少有一头要经历大调整。';
   else if(rz.indexOf('合')>=0)rel='大运地支 '+z+' 合住你的日支：这十年容易跟人或地方绑得紧，恋爱成家、置业定居这类事容易被往前推。';
@@ -2173,7 +2275,15 @@ function dyPlain(d,withAge){
   else if(rm.indexOf('合')>=0)rel='大运地支 '+z+' 合你的月支（工作环境）：跟单位、团队的绑定加深，容易被委以长期任务。';
   else if(ry.indexOf('冲')>=0)rel='大运地支 '+z+' 冲你的年支（长辈、根基）：老家、房产或长辈健康方面的事会占用你不少心力。';
   if(dayHe)rel+='大运天干还与你的日主相合：机会或人容易主动找上门，也要留意被人情牵着走。';
-  return yrTxt+'<b>'+d.pillar.gan+d.pillar.zhi+'</b>（'+g+'）——'+gLine+rel;
+  return rel;
+}
+function dyPlain(d,withAge){
+  const an=state.an,g=tenGod(an.dgan,d.pillar.gan),fv=an.favor[GAN_EL[d.pillar.ganIdx]];
+  const stage=dayunStageOf(d),a0=dayunStartAge(d);
+  const yrTxt=withAge?('大概 <b>'+Math.round(a0)+'–'+Math.round(a0+10)+' 岁</b>（'+ageStageLabel(a0+5)+'）：'):'';
+  const tab=stage==='child'?GOD_DY_CHILD:(stage==='student'?GOD_DY_STUDENT:GOD_DAYUN);
+  const gLine=(tab[g]||GOD_DAYUN['比肩'])[fv.score>0?'f':'u'];
+  return yrTxt+'<b>'+d.pillar.gan+d.pillar.zhi+'</b>（'+g+'）——'+gLine+dyRelation(d,stage);
 }
 function patternPlains(G){
   const c=G.cnt,out=[];
@@ -2400,7 +2510,7 @@ function wealthFavorText(o){
     m0k1:['月令不当财但有库收底：你属于后天慢慢开窍型，越专注一门就越有积累。'],
     m0k0:['月令不是财、库也没带：别把发财想成靠命，练好一门别人离不开的手艺最稳当。']
   });
-  const s3=PK('wfd2',curGanGod(),WF_DY_PUSH);
+  const s3=curMinorNote('wealth')||PK('wfd2',curGanGod(),WF_DY_PUSH);
   return s1+s2+s3;
 }
 function blessStructText(o){
@@ -2443,9 +2553,29 @@ function ratioBand(){
   const an=state.an,t=(an.support+an.drain)||1,r=an.support/t;
   return r>=0.62?'r0':r>=0.53?'r1':r>0.47?'r2':r>0.38?'r3':'r4';
 }
+function nowDayun(){
+  const y=new Date().getFullYear();
+  return state.dy.list[findDayun(state.dy,y)]||state.dy.list[0];
+}
 function curGanGod(){
-  const an=state.an,cur=state.dy.list[state.sel];
+  const an=state.an,cur=nowDayun();
   return tenGod(an.dgan,cur.pillar.gan);
+}
+function curStageByAge(){
+  const a=new Date().getFullYear()-(state.birth?state.birth.y:new Date().getFullYear());
+  return a<12?'child':(a<18?'student':'adult');
+}
+function curMinorNote(kind){
+  const stage=curStageByAge();if(stage==='adult')return '';
+  if(kind==='love')return stage==='child'
+    ?'眼下这步运还在童年阶段，感情的事更多是跟家人和同伴的相处模式，真正的亲密关系等成年后再看。'
+    :'眼下这步运还在读书阶段，感情的事更多是同伴相处和情绪模式，真正的亲密关系等成年后再看。';
+  if(kind==='peer')return stage==='child'
+    ?'眼下这步运还在童年阶段，同辈关系主要看玩伴和同学，成年后的圈子与竞争以后再看。'
+    :'眼下这步运还在读书阶段，同辈关系主要看同学和社团伙伴，成年后的圈子与竞争以后再看。';
+  return stage==='child'
+    ?'眼下这步运还在童年阶段，钱的事主要体现为家里给的生活安排、零花钱和消费习惯，赚钱的事等成年后再看。'
+    :'眼下这步运还在读书阶段，钱的事主要体现为生活费、零花钱和储蓄习惯，赚钱的事等成年后再看。';
 }
 function seasonKey(){const z=state.ps[1].zhi;return (z==='亥'||z==='子'||z==='丑')?'winter':(z==='巳'||z==='午'||z==='未')?'summer':(z==='寅'||z==='卯'||z==='辰')?'spring':'autumn';}
 
@@ -2515,7 +2645,7 @@ function fnWealthVault(ck,hasCk,ckChong,kuOther,G){
       quiet:['库没有遭到别的地支冲克：你的存钱口袋挺结实，只要正常记账，积蓄曲线就是稳稳往上的。','库位安静、无人来冲：你不瞎折腾钱钱就不折腾你，安安稳稳做长线积累最合适。']
     });
   }else{
-    s3=PK('vcur',curGanGod(),CUR_WEALTH_LINES);
+    s3=curMinorNote('wealth')||PK('vcur',curGanGod(),CUR_WEALTH_LINES);
   }
   const other=(kuOther.length?`<br>另外局里还摆着 ${kuOther.join('、')} 这几个别的库，它们装的多是房子、长辈资源或证书这类非现金资产。`:'');
   return PK('vaultS1',s1Key,s1Tab)+PK('vaultS2',s2Key,s2Tab)+s3+other;
@@ -2578,6 +2708,8 @@ function wealthFavorText(o){
     m0k1:['月令不当财但有库收底：你属于后天慢慢开窍型，越专注一门就越有积累。','库有而月令非财：钱不靠先天风口，靠你后面自己选的路一点点存起来。'],
     m0k0:['月令不是财、库也没带：别把发财想成靠命，练好一门别人离不开的手艺就是你的印钞机。','财不当令又无库：你的钱更偏向技能换报酬，身怀一技就不怕没饭吃。']
   });
+  const minorNote=curMinorNote('wealth');
+  if(minorNote)return s1+s2+minorNote;
   const s3=o.curGrp==='财'?PK('wfc',curGanGod(),CUR_WEALTH_LINES):PK('wfd',curGanGod(),CUR_WEALTH_LINES);
   return s1+s2+(o.curGrp==='财'?'眼下这步大运正好又走财线：'+s3:'');
 }
@@ -3118,7 +3250,7 @@ function peerAidNew(o){
     '正印':'月支正印：你的同辈里总有像老大哥、老姐姐一样照顾你的人，朋友愿意为你操心、给你兜底。',
     '偏印':'月支偏印：你跟某些朋友的关系是「平时不联系，一聊能聊通宵」型，懂你的点不需要多解释。'
   });
-  const s3=PK('paD',curGanGod(),CUR_PEER_LINES);
+  const s3=curMinorNote('peer')||PK('paD',curGanGod(),CUR_PEER_LINES);
   return s1+s2+s3;
 }
 function fnBroPalace(ps,an,yr){
@@ -3377,7 +3509,7 @@ function buildMarriage(){
   });
   const peach1=PEACHG[ps[0].zhi],peach2=PEACHG[ps[2].zhi];
   const peachIn=ps.some(p=>p.zhi===peach1||p.zhi===peach2);
-  const favor=an.favor[starEl],cur=dy.list[state.sel],curRel=zhiRel(cur.pillar.zhi,spouseZhi);
+  const favor=an.favor[starEl],cur=nowDayun(),curRel=zhiRel(cur.pillar.zhi,spouseZhi);
   const nowY=new Date().getFullYear(),rows=[],focusYears=[];
   for(let y=nowY;y<nowY+12;y++){
     const yp=yearPillar(y),yr=zhiRel(yp.zhi,spouseZhi),gr=ganRel(dayGan,yp.gan),isStar=GAN_EL[yp.ganIdx]===starEl,tags=[];
@@ -3423,7 +3555,7 @@ function buildMarriage(){
     ['是助力还是消耗',spouseAidText(aidCtx)],
     ['夫妻宫','日支 <b>'+spouseZhi+'</b> 是夫妻宫，里面藏着 '+palaceGods.join('、')+'：'+(PALACE_MEANING[mainPalaceGod]||'')+(rels.length?'<br>'+palaceRelPlain:'与年、月、时支没有明显冲合，感情节奏偏平顺。')],
     ['桃花与空亡',fnLovePeachKw(peachIn,ps,kw)],
-    ['当前这步大运',n5LoveCur(cur,curRel)]
+    ['当前这步大运',curMinorNote('love')||n5LoveCur(cur,curRel)]
   ];
   const boxes='<div class="topic-cols">'+
     '<div class="topic-box"><h3>配偶星</h3><div class="topic-big">'+starName+' · '+starEl+'</div>'+
@@ -3446,7 +3578,7 @@ function buildMarriage(){
 }
 
 function buildOverview(){
-  const ps=state.ps,an=state.an,dy=state.dy,G=godStats(),f=favText(),r=elRank(),cur=dy.list[state.sel];
+  const ps=state.ps,an=state.an,dy=state.dy,G=godStats(),f=favText(),r=elRank(),cur=nowDayun();
   const top=GRPKEYS.slice().sort((a,b)=>G.cnt[b]-G.cnt[a])[0];
   const sb=strengthBand(),topG=pickGodsByCnt(G,['比肩','劫财','食神','伤官','正财','偏财','正官','七杀','正印','偏印'])[0];
   const topGPos=G.places.filter(x=>x.god===topG).slice(0,3).map(x=>x.w+'的'+x.g).join('、');
@@ -3478,7 +3610,7 @@ function dayunTags(){
       '（'+tenGod(state.an.dgan,d.pillar.gan)+'）</span>';}).join('');
 }
 function buildWealth(){
-  const ps=state.ps,an=state.an,G=godStats(),cur=state.dy.list[state.sel];
+  const ps=state.ps,an=state.an,G=godStats(),cur=nowDayun();
   const wEl=ELS.filter(e=>an.favor[e].role==='财')[0],fv=an.favor[wEl];
   const ck=CAIKU[an.eg];
   const ku=ps.filter(p=>['辰','戌','丑','未'].indexOf(p.zhi)>=0);
@@ -3533,7 +3665,7 @@ function buildWealth(){
   return T('财运','这里看财星的多少、藏露、财库与身强身弱。',[b1,b2],plain,table,'口径说明：财星＝你克的五行（正财＝稳定工资类收入，偏财＝提成、投资、副业类机会财）；财库指辰、戌、丑、未四个「仓库」地支里对应你财星五行的那一个（木财见戌、火财见丑、土财见辰、金财见未、水财见戌）。库能否存住钱只是传统取象，不作财务建议。')
 }
 function buildCareer(){
-  const ps=state.ps,an=state.an,G=godStats(),f=favText(),cur=state.dy.list[state.sel];
+  const ps=state.ps,an=state.an,G=godStats(),f=favText(),cur=nowDayun();
   const pats=patternPlains(G);
   const gs=G.cnt['官杀'],ys=G.cnt['印星'],ss=G.cnt['食伤'];
   const gEl=ELS.filter(e=>an.favor[e].role==='官杀')[0];
@@ -3648,7 +3780,7 @@ function buildHealth(){
   return T('健康','按五行类象看身体偏旺／偏弱的方向，以及原局与流年的冲刑。',[b1,b2],plain,warn+table,'怎么看这页：传统把五行对应身体部位（叫「类象」），只提示能量偏向，不是体检报告；上方表格里的「冲刑」只标出流年与原局四支相冲、刑的年份，提示那几年多留意节奏和休息，不代表会生病。')
 }
 function buildPartner(){
-  const ps=state.ps,an=state.an,G=godStats(),yr=shaHit(YANGREN,'gan'),cur=state.dy.list[state.sel];
+  const ps=state.ps,an=state.an,G=godStats(),yr=shaHit(YANGREN,'gan'),cur=nowDayun();
   const bj=G.cnt['比劫'],cs=G.cnt['财星'];
   const monthRel=[];[0,2,3].forEach(i=>{const r=zhiRel(ps[1].zhi,ps[i].zhi);if(r.length)monthRel.push(...r);});
   const peerCtx={eg:an.eg,favor:an.favor[an.eg].score,strong:an.strong,bj,cs,
@@ -3711,7 +3843,7 @@ function buildChildren(){
   return T('子女','按性别定子女星，时柱作子女宫；只看结构引动，不作生育推断。',[b1,b2],plain,table,'口径说明：传统以「我生的」食伤为女命子女星、以「克我的」官杀为男命子女星，门派口径并不统一；本栏只作家庭关系参考，不预测生育数量、性别或子女好坏。')
 }
 function buildTravel(){
-  const ps=state.ps,an=state.an,f=favText(),ym=shaHit(YIMA,'zhi'),cur=state.dy.list[state.sel];
+  const ps=state.ps,an=state.an,f=favText(),ym=shaHit(YIMA,'zhi'),cur=nowDayun();
   const ma=ps.filter(p=>['寅','申','巳','亥'].indexOf(p.zhi)>=0);
   const YM_POS={'年支':'驿马落在年支：你根上就带着走动——祖籍地或早年环境可能就不在出生地，或者从小家里人就经常外出、搬迁。','月支':'驿马落在月支：走动跟工作绑得最紧，出差、外派、跑业务、换行业这类变动容易由工作环境推给你。','日支':'驿马落在日支：你自己就坐不住，同一个地方待久了会闷，换个城市或住处反而状态好。','时支':'驿马落在时支：走动偏后半程，也可能跟子女在外地有关——晚年往外跑、去孩子城市住的可能大。'};
   const ymPos=ps.filter(p=>ym.targets.indexOf(p.zhi)>=0).map((p,k)=>YM_POS[PNAMES[ps.indexOf(p)]+'支']||'').filter(Boolean);
@@ -3826,7 +3958,7 @@ function buildBlessing(){
   return T('福德','看食神、正印、喜用是否贴身，以及未来十二年的整体节奏。',[b1,b2],plain,table,'口径说明：传统上食神代表从容、有口福、想得开，正印代表有人护着、有退路；「贴身」指月干、日支、时干这三个紧挨日主的位置。节奏只看倾向分简化结果。')
 }
 function buildParents(){
-  const ps=state.ps,an=state.an,dy=state.dy,G=godStats(),early=dy.list[0],cur=dy.list[state.sel];
+  const ps=state.ps,an=state.an,dy=state.dy,G=godStats(),early=dy.list[0],cur=nowDayun();
   const yearGod=tenGod(an.dgan,ps[0].gan),yrRel=branchRelOne(0,['chong','he','xing']);
   const YR_REL_TXT=!yrRel?'年支跟其它三支安安静静：你跟长辈的关系属于「各有各的生活」型，不太黏，也不容易出现硬碰硬。':
     yrRel.k==='chong'?'年支跟'+WHO_SHORT[yrRel.j]+'相冲：你和长辈那辈的节奏不太同步——可能是距离远、聚少离多，也可能一坐下来就容易顶牛。':
@@ -4956,7 +5088,7 @@ function fnPeerWhere(G){
     'm正印':'月支兄弟宫正印：同辈像长辈一样护着你，年长的朋友给你的帮助多。',
     'm偏印':'月支兄弟宫偏印：你和某个朋友属于平时不联系、一聊能聊通宵的类型。'
   });
-  return s1+s2+PK('pw3',curGanGod(),CUR_PEER_LINES);
+  return s1+s2+(curMinorNote('peer')||PK('pw3',curGanGod(),CUR_PEER_LINES));
 }
 
 const H_POS_HI_3={
@@ -5136,7 +5268,7 @@ function n5WealthFavor(o){
     }
     return t;
   })());
-  const s3=PK('n5wf3',curGanGod(),(()=>{
+  const s3=curMinorNote('wealth')||PK('n5wf3',curGanGod(),(()=>{
     const W={
       '比肩':'眼下比肩运，跟人合股赚钱时把股权和职责先分清，财路才顺。','劫财':'眼下劫财运，钱和人情的边界要划清，别为面子替人垫资。','食神':'眼下食神运，靠专业手艺慢慢进账最舒服，不必眼红快钱。',
       '伤官':'眼下伤官运点子多，新财路先小成本试跑，跑通了再投大钱。','正财':'眼下正财运，工资主业和长期客户是钱袋子，稳健扩张最合适。','偏财':'眼下偏财运，机会财上门时留好本金，赚到的先存一部分死钱。',
@@ -5247,7 +5379,7 @@ function n5LoveCur(cur,curRel){
 
 function n5EarlyDy(early,cur){
   const an=state.an,g=tenGod(an.dgan,early.pillar.gan);
-  if(early.pillar.gan!==cur.pillar.gan||early.pillar.zhi!==cur.pillar.zhi)return dyPlain(early,true);
+  if(early.pillar.gan!==cur.pillar.gan||early.pillar.zhi!==cur.pillar.zhi||dayunStageOf(early)!=='child')return dyPlain(early,true);
   const E={
     '比肩':'童年第一步大运就是眼下这步，走比肩：小孩独立心强、玩伴多，家里管教别太死，给ta一点自己做主的空间长得更好。',
     '劫财':'童年走劫财大运：孩子活泼好动、跟小伙伴争抢玩具多，家里在手足或邻里相处上多教ta分享规则。',
