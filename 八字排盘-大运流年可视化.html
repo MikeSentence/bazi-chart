@@ -1003,7 +1003,7 @@ function parsePillar(s,type){
 }
 function deriveDateFromPillars(ps){
   const yIdx=ps[0].idx,dIdx=ps[2].idx,mZhi=ps[1].zhiIdx;
-  const hour=ps[3].zhiIdx===0?0:ps[3].zhiIdx*2;
+  const hour=ps[3].zhiIdx===0?0:ps[3].zhiIdx*2-1; // 取该时辰起点：子 00:00（23 点换日会改日柱）、丑 01:00…亥 21:00
   for(let y=new Date().getFullYear();y>=1900;y--){
     if(mod(y-4,60)!==yIdx)continue;
     const a=termJD(y,JIE[1]), b=termJD(y+1,JIE[1]);
@@ -4020,9 +4020,30 @@ function readPerson(k){
   if(birth)dy=buildDayun(ps,gender,jdCivil(birth.y,birth.m,birth.d,birth.h,birth.min));
   return {ps,birth,dy,an,gender,name:k==='A'?'甲方':'乙方',solar};
 }
-function matchCompute(){
+function syncMatchPillars(k,ps){
+  if(!ps||!Array.isArray(ps))return;
+  ps.forEach((p,i)=>{const el=$('m'+k+'p'+i);if(el)el.value=p.gan+p.zhi;});
+}
+function syncMatchBirth(k,b){
+  if(!b)return;
+  const pad=n=>String(n).padStart(2,'0'),pfx='m'+k;
+  const de=$(pfx+'Date'),te=$(pfx+'Time'),so=$(pfx+'Solar');
+  if(de)de.value=b.y+'-'+pad(b.m)+'-'+pad(b.d);
+  if(te)te.value=pad(b.h)+':'+pad(b.min||0);
+  if(so)so.checked=false;
+  if(typeof syncPickers==='function')syncPickers();
+  updateSolarInfos();
+}
+function matchCompute(syncSide){
   queueSave();
   const A=readPerson('A'),B=readPerson('B');
+  if(matchState.mode==='pillars'){
+    if(syncSide===true||syncSide==='A')syncMatchBirth('A',A&&A.birth);
+    if(syncSide===true||syncSide==='B')syncMatchBirth('B',B&&B.birth);
+  }else{
+    if(A)syncMatchPillars('A',A.ps);
+    if(B)syncMatchPillars('B',B.ps);
+  }
   const empty=['matchOverview','matchPairs','matchElements','matchTrend','matchYears'];
   if(!A||!B){
     $('matchDerived').innerHTML='<span class="bad">请补全两人的生辰或四柱</span>';
@@ -4126,12 +4147,12 @@ function renderMatch(){
   $('matchYears').innerHTML='<div class="scroll-x" style="margin-top:10px"><table class="mtable"><tr><th>年</th><th>流年</th><th>甲</th><th>乙</th><th>节奏</th></tr>'+rows+'</table></div>';
   ['matchOverview','matchPairs','matchElements'].forEach(id=>linkifyTerms($(id)));
 }
-function setMatchMode(m){
+function setMatchMode(m,syncAll){
   matchState.mode=m;
   $('matchFormPillars').style.display=m==='pillars'?'grid':'none';
   $('matchFormBirth').style.display=m==='birth'?'grid':'none';
   document.querySelectorAll('.seg#matchModeTabs .seg-b').forEach(x=>x.classList.toggle('on',x.dataset.mmode===m));
-  syncGenderUI();matchCompute();
+  syncGenderUI();matchCompute(syncAll===true?true:undefined);
 }
 function setView(v){
   currentView=v;
@@ -4301,7 +4322,7 @@ function restoreMatchHist(rec){
     }
   });
   syncPickers();
-  setMatchMode(mode);
+  setMatchMode(mode,true);
   renderMatchHist();
 }
 function initMatchHist(){
@@ -5258,7 +5279,7 @@ function init(){
   }));
   const ids=[];
   ['mA','mB'].forEach(pfx=>{['Date','Time'].forEach(k=>ids.push(pfx+k));[0,1,2,3].forEach(i=>ids.push(pfx+'p'+i));});
-  ids.forEach(id=>{const el=$(id);if(el)el.onchange=()=>matchCompute();});
+  ids.forEach(id=>{const el=$(id);if(el)el.onchange=()=>matchCompute(/^m[AB]p[0-3]$/.test(id)?id[1]:undefined);});
   $('matchSwap').onclick=()=>{
     ['p0','p1','p2','p3','Gender','BGender','Date','Time'].forEach(k=>{
       const a=$('mA'+k),b=$('mB'+k);if(a&&b){const t=a.value;a.value=b.value;b.value=t;}});
@@ -5270,7 +5291,7 @@ function init(){
     ca.value=(PROV_CITIES[pa.value]||[]).some(x=>x[0]===tc)?tc:first(pa.value);
     cb.value=(PROV_CITIES[pb.value]||[]).some(x=>x[0]===tc2)?tc2:first(pb.value);
     const sa=$('mASolar'),sb=$('mBSolar');if(sa&&sb){const t=sa.checked;sa.checked=sb.checked;sb.checked=t;}
-    syncPickers();syncGenderUI();matchCompute();
+    syncPickers();syncGenderUI();matchCompute(matchState.mode==='pillars'?true:undefined);
   };
   $('infoBody').innerHTML=
     '<p><b>排盘：</b>立春换年、十二「节」换月、23 点换日，五虎遁／五鼠遁定月时干；阳男阴女顺行、阴男阳女逆行，从月柱排大运，三天折一岁、一天折四个月。</p>'+
@@ -5292,7 +5313,7 @@ function init(){
   compute(initMode);
   initHistory();
   initMatchHist();
-  setMatchMode(saved.matchMode==='birth'?'birth':'pillars');
+  setMatchMode(saved.matchMode==='birth'?'birth':'pillars',true);
   setView(saved.view==='match'?'match':'chart');
   document.addEventListener('input',queueSave,true);
   document.addEventListener('change',queueSave,true);

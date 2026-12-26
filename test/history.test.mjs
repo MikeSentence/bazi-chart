@@ -90,7 +90,7 @@ export async function run(report) {
     await ev(`document.getElementById('histSave').click()`);
     await sleep(150);
     s = await ev(`(()=>{const a=JSON.parse(localStorage.getItem('bazi_history_v1')||'[]');return {len:a.length,mode:a[0].mode,date:a[0].date,time:a[0].time};})()`);
-    report.ok('四柱记录保存为反推日期 1988-03-03 04:00', s.len === 5 && s.mode === 'pillars' && s.date === '1988-03-03' && s.time === '04:00', s);
+    report.ok('四柱记录保存为反推日期 1988-03-03 03:00', s.len === 5 && s.mode === 'pillars' && s.date === '1988-03-03' && s.time === '03:00', s);
 
     // 公历模式：真太阳时开，保存后恢复
     await ev(`(()=>{document.querySelector('#chartModeTabs .seg-b[data-mode="birth"]').click();document.getElementById('birthDate').value='2003-02-09';document.getElementById('birthTime').value='00:00';document.getElementById('birthTime').dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('birthSolar').checked=true;document.getElementById('birthProv').value='甘肃省';document.getElementById('birthProv').dispatchEvent(new Event('change',{bubbles:true}));})()`);
@@ -102,7 +102,7 @@ export async function run(report) {
     await ev(`(()=>{const rows=[...document.querySelectorAll('#histList .hist-row[data-hi]')];rows[1].click();})()`);
     await sleep(250);
     const rp = await ev(`({mode:document.querySelector('#chartModeTabs .seg-b.on').dataset.mode,date:document.getElementById('birthDate').value,time:document.getElementById('birthTime').value,ps:state.ps.map(x=>x.gan+x.zhi).join(' '),fp:document.getElementById('formPillars').style.display,fb:document.getElementById('formBirth').style.display,solar:document.getElementById('birthSolar').checked,bar:document.getElementById('timebar').textContent})`);
-    report.ok('恢复四柱记录：切回四柱模式、按原年份反推', rp.mode === 'pillars' && rp.date === '1988-03-03' && rp.time === '04:00' && rp.ps === '戊辰 甲寅 丁巳 壬寅' && rp.fp === 'grid' && rp.fb === 'none' && !rp.solar && rp.bar.startsWith('四柱反推'), rp);
+    report.ok('恢复四柱记录：切回四柱模式、按原年份反推', rp.mode === 'pillars' && rp.date === '1988-03-03' && rp.time === '03:00' && rp.ps === '戊辰 甲寅 丁巳 壬寅' && rp.fp === 'grid' && rp.fb === 'none' && !rp.solar && rp.bar.startsWith('四柱反推'), rp);
     // 恢复真太阳时记录
     await ev(`(()=>{const rows=[...document.querySelectorAll('#histList .hist-row[data-hi]')];rows[0].click();})()`);
     await sleep(250);
