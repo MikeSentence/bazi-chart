@@ -557,6 +557,58 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
 .cl-fold summary::-webkit-details-marker{display:none}
 .cl-fold summary::before{content:"▸ ";display:inline-block}
 .cl-fold[open] summary::before{content:"▾ "}
+.hist-fold{margin-top:6px}
+.hist-fold[hidden]{display:none}
+.hist-fold>summary{padding:2px 0}
+.hist-fold>summary .meta{float:right;font-weight:400;font-size:11px;color:var(--muted);padding-top:1px}
+.hist-list{display:flex;flex-direction:column;gap:2px;margin-top:5px}
+.hist-row{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;border-radius:9px;padding:7px 9px;text-align:left;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.hist-row:hover{background:#faf4e8}
+.hist-row:active{background:#f4ecdb}
+.hist-row.on{background:#f2e8d3}
+.hist-row.on .hist-bz{font-weight:700;color:#8d6a24}
+.hist-main{flex:1;min-width:0}
+.hist-bz{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:"Noto Serif SC",serif;font-size:13.5px;font-weight:600;line-height:1.35;letter-spacing:.01em}
+.hist-sex{font-family:inherit;font-weight:400;font-size:10.5px;line-height:1.55;color:#6b5b36;background:#fff;border:1px solid #e5d6b8;border-radius:20px;padding:0 6px}
+.hist-date{display:block;font-size:11px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.hist-time{flex:none;font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hist-bar{display:flex;align-items:center;gap:8px;margin-top:10px}
+.hist-tools{display:flex;justify-content:flex-end;align-items:center;gap:3px;margin:1px 0 3px;min-height:24px}
+.hist-tools:empty{display:none}
+.hist-tool{border:0;background:none;color:#8a6a3a;font-size:11.5px;line-height:1.5;font-weight:600;padding:3px 7px;border-radius:7px;min-height:24px;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.hist-tool:hover{background:#f5ecda}
+.hist-tool:active{background:#efe3cc}
+.hist-tool:disabled{color:#c9bda9;cursor:default;background:none}
+.hist-tool.danger:not(:disabled){color:#a63d2f}
+.hist-pick{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hist-ck{flex:none;width:16px;height:16px;border:1.5px solid #cdbb98;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;color:#fff;background:#fffdf8}
+.hist-row.picked{background:#f5ecd9}
+.hist-row.picked .hist-ck{background:#8d6a24;border-color:#8d6a24}
+.hist-del{flex:none;border:0;background:none;color:#b9ae9b;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hist-del:hover{background:#f6e9e4;color:#a63d2f}
+.hist-del:active{background:#f0ddd5}
+.hist-save{display:inline-flex;align-items:center;gap:4px;border:1px solid #e3cfa6;background:#fffdf7;color:#8a6520;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;line-height:1.5;min-height:28px;transition:background .15s,border-color .15s,color .15s,transform .1s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.hist-save:hover{background:#fbf3e0;border-color:#d8bf8d}
+.hist-save:active{transform:scale(.97)}
+.hist-save.on:disabled{border-color:#e7dcc6;background:transparent;color:#a3947a;cursor:default;transform:none}
+.hist-save:disabled{cursor:default;transform:none}
+.hist-note{display:block;width:fit-content;max-width:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:11px;font-weight:700;line-height:1.7;color:#7c5a1c;background:#fbf1dd;border:1px solid #ecdcb8;border-radius:5px;padding:0 5px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-note-in{flex:1;min-width:0;max-width:190px;border:1px solid #e3d3b6;background:#fffdf8;border-radius:9px;padding:4px 9px;font-size:12px;line-height:1.5;color:var(--ink);font-family:inherit;outline:none;min-height:28px;-webkit-appearance:none;appearance:none}
+.hist-note-in:focus{border-color:#c49a58;box-shadow:0 0 0 2px rgba(177,137,67,.15)}
+.hist-note-in::placeholder{color:#b9ad99;font-size:11.5px}
+.hist-row.editing{display:block;background:#fbf6ec;cursor:default}
+.hist-edit-bar{display:flex;align-items:center;gap:6px;margin-top:6px}
+.hist-edit-bar .hist-note-in{max-width:none}
+.hist-edit-ok,.hist-edit-cancel{flex:none;border-radius:8px;min-height:28px;padding:4px 10px;font-size:12px;font-weight:600;line-height:1.5;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hist-edit-ok{border:1px solid #8d6a24;background:#8d6a24;color:#fff}
+.hist-edit-cancel{border:1px solid transparent;background:none;color:var(--muted)}
+.hist-edit{flex:none;border:0;background:none;color:#b9a98c;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;line-height:1;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hist-edit:hover{background:#f5ecda;color:#8a6520}
+.hist-edit:active{background:#efe3cc}
+.hist-bz2{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-family:"Noto Serif SC",serif;font-size:13px;font-weight:600;line-height:1.4;letter-spacing:.01em}
+.hist-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.hist-row.on .hist-ab{background:#fffdf8}
+.hist-ab{font-style:normal;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:10px;font-weight:600;line-height:1.65;color:#8d6a24;background:#f7eeda;border-radius:4px;padding:0 4px;flex:none}
 .cl-poem{margin:8px 0 0;padding:9px 12px;background:#fff;border:1px solid #efe9dd;border-radius:8px}
 .cl-poem b{display:block;font-size:12px;color:#8d6a24;margin-bottom:4px}
 .cl-poem span{display:block;font-size:12.5px;color:#4a463f;line-height:1.75}
@@ -625,6 +677,13 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
   .cg{grid-template-columns:1fr;gap:11px}
   .cg-weight{font-size:27px}
   .cg-poem{font-size:15px;line-height:1.95}
+  .hist-row{padding:8px 6px}
+  .hist-bz{font-size:13px}
+  .hist-bz2{font-size:12.5px}
+  .hist-del{width:30px;height:30px}
+  .hist-edit{width:30px;height:30px}
+  .hist-tool{padding:4px 8px}
+  .hist-bar .hist-note-in{max-width:none}
 }
 @media(max-width:380px){
   #formBirth.fields,.person .fields.birth{grid-template-columns:1fr}
@@ -687,6 +746,12 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
         <span class="lon" id="birthLonText">116.41°E</span>
       </div>
     </div>
+    <div class="hist-bar"><input class="hist-note-in" id="histNote" type="text" maxlength="16" placeholder="备注 / 名字（可选）" aria-label="给这次排盘起个备注名（可选）" autocomplete="off"><button type="button" class="hist-save" id="histSave">＋ 记下这次排盘</button></div>
+    <details class="cl-fold hist-fold" id="histFold" hidden>
+      <summary>历史排盘<span class="meta" id="histMeta"></span></summary>
+      <div class="hist-tools" id="histTools"></div>
+      <div class="hist-list" id="histList"></div>
+    </details>
   </div>
 
   <div class="card">
@@ -782,6 +847,12 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:4px 16px 20px
       </div>
     </div>
     <div class="timebar" id="matchDerived"></div>
+    <div class="hist-bar"><input class="hist-note-in" id="mHistNote" type="text" maxlength="16" placeholder="备注 / 名字（可选）" aria-label="给这次合盘起个备注名（可选）" autocomplete="off"><button type="button" class="hist-save" id="mHistSave">＋ 记下这次合盘</button></div>
+    <details class="cl-fold hist-fold" id="mHistFold" hidden>
+      <summary>历史合盘<span class="meta" id="mHistMeta"></span></summary>
+      <div class="hist-tools" id="mHistTools"></div>
+      <div class="hist-list" id="mHistList"></div>
+    </details>
   </div>
 
   <div class="card"><div class="card-h"><h2>合盘总览</h2></div><div id="matchOverview"></div></div>
@@ -1181,6 +1252,173 @@ function restoreState(){
   return s;
 }
 
+/* ── 历史排盘：最近 5 次，存 localStorage，单条可恢复 ── */
+const HIST_KEY='bazi_history_v1',HIST_MAX=5;
+let histList=[],histManage=false,histPicked=new Set(),histEditSig='';
+function readHist(){
+  try{const a=JSON.parse(localStorage.getItem(HIST_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object'&&Array.isArray(x.p)&&x.p.length===4).slice(0,HIST_MAX):[];}catch(e){return [];}
+}
+function writeHist(){try{localStorage.setItem(HIST_KEY,JSON.stringify(histList));}catch(e){}}
+function histEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function currentRecord(){
+  if(!state.ps||!state.an)return null;
+  const mode=state.solar?'birth':'pillars',pad=n=>String(n).padStart(2,'0');
+  let date='',time='',solar=false,prov='',city='';
+  if(mode==='birth'){
+    date=$('birthDate').value;time=$('birthTime').value||'12:00';
+    solar=!!$('birthSolar').checked;prov=$('birthProv').value||'';city=$('birthCity').value||'';
+  }else if(state.birth){
+    const b=state.birth;date=b.y+'-'+pad(b.m)+'-'+pad(b.d);time=pad(b.h)+':'+pad(b.min||0);
+  }
+  const p=state.ps.map(x=>x.gan+x.zhi);
+  const sig=[state.gender,date,time,solar?1:0,solar?prov:'',solar?city:'',p.join('')].join('|');
+  return {sig,ts:Date.now(),mode,gender:state.gender,p,date,time,solar,prov,city};
+}
+function relTime(ts){
+  const d=Math.max(0,Date.now()-ts);
+  if(d<60e3)return '刚刚';
+  if(d<3600e3)return Math.floor(d/60e3)+'分钟前';
+  if(d<86400e3)return Math.floor(d/3600e3)+'小时前';
+  if(d<172800e3)return '昨天';
+  if(d<7*86400e3)return Math.floor(d/86400e3)+'天前';
+  const t=new Date(ts),now=new Date();
+  return (t.getFullYear()!==now.getFullYear()?t.getFullYear()+'年':'')+(t.getMonth()+1)+'月'+t.getDate()+'日';
+}
+function histSaved(rec){return !!rec&&histList.some(x=>x.sig===rec.sig);}
+function updateHistSave(){
+  const btn=$('histSave');if(!btn)return;
+  const rec=currentRecord(),on=histSaved(rec);
+  btn.disabled=!rec||on;
+  btn.classList.toggle('on',on);
+  btn.textContent=on?'✓ 已记下':'＋ 记下这次排盘';
+}
+function histDelete(sigs){
+  const set=new Set(Array.isArray(sigs)?sigs:[sigs]);
+  histList=histList.filter(x=>!set.has(x.sig));
+  histPicked.forEach(v=>{if(set.has(v))histPicked.delete(v);});
+  if(set.has(histEditSig))histEditSig='';
+  if(!histList.length){histManage=false;histPicked.clear();}
+  writeHist();renderHistory();
+}
+function histSetNote(sig,note){
+  const r=histList.find(x=>x.sig===sig);if(!r)return;
+  r.note=String(note||'').trim().slice(0,16);
+  histEditSig='';writeHist();renderHistory();
+}
+function renderHistory(){
+  const fold=$('histFold'),list=$('histList'),tools=$('histTools');if(!fold||!list)return;
+  updateHistSave();
+  if(!histList.length){fold.hidden=true;list.innerHTML='';if(tools)tools.innerHTML='';histManage=false;histPicked.clear();histEditSig='';return;}
+  fold.hidden=false;
+  $('histMeta').textContent=histList.length+' 条';
+  [...histPicked].forEach(v=>{if(!histList.some(x=>x.sig===v))histPicked.delete(v);});
+  if(histEditSig&&!histList.some(x=>x.sig===histEditSig))histEditSig='';
+  if(tools){
+    if(histManage){
+      const all=histPicked.size>=histList.length;
+      tools.innerHTML='<button type="button" class="hist-tool" data-act="all">'+(all?'取消全选':'全选')+'</button>'+
+        '<button type="button" class="hist-tool danger" data-act="del"'+(histPicked.size?'':' disabled')+'>删除所选'+(histPicked.size?'（'+histPicked.size+'）':'')+'</button>'+
+        '<button type="button" class="hist-tool danger" data-act="clear">清空</button>'+
+        '<button type="button" class="hist-tool" data-act="done">完成</button>';
+      tools.querySelectorAll('.hist-tool').forEach(btn=>{
+        btn.onclick=()=>{
+          const a=btn.dataset.act;
+          if(a==='all'){if(histPicked.size>=histList.length)histPicked.clear();else histList.forEach(x=>histPicked.add(x.sig));renderHistory();}
+          else if(a==='del'){if(histPicked.size)histDelete([...histPicked]);}
+          else if(a==='clear'){histDelete(histList.map(x=>x.sig));}
+          else if(a==='done'){histManage=false;histPicked.clear();histEditSig='';renderHistory();}
+        };
+      });
+    }else{
+      tools.innerHTML='<button type="button" class="hist-tool" data-act="manage">管理</button>';
+      tools.querySelector('.hist-tool').onclick=()=>{histManage=true;histPicked.clear();histEditSig='';renderHistory();};
+    }
+  }
+  const cur=currentRecord(),curSig=cur?cur.sig:'';
+  list.innerHTML=histList.map((r,i)=>{
+    const g=r.gender==='female'?'女':'男',picked=histPicked.has(r.sig);
+    const info='<span class="hist-main"><span class="hist-bz">'+histEsc((r.p||[]).join(' '))+'<em class="hist-sex">'+g+'</em></span>'+
+      '<span class="hist-date">'+histEsc(r.date)+' '+histEsc(r.time)+'</span></span>';
+    if(!histManage&&histEditSig===r.sig){
+      return '<div class="hist-row editing" data-edit="'+i+'">'+info+
+        '<span class="hist-edit-bar"><input type="text" class="hist-note-in" maxlength="16" value="'+histEsc(r.note||'')+'" placeholder="备注 / 名字（最多 16 字）" aria-label="备注名" autocomplete="off">'+
+        '<button type="button" class="hist-edit-ok">保存</button>'+
+        '<button type="button" class="hist-edit-cancel">取消</button></span></div>';
+    }
+    const note=r.note?'<span class="hist-note">'+histEsc(r.note)+'</span>':'';
+    const cls='hist-row'+(histManage?(picked?' picked':''):(r.sig===curSig?' on':''));
+    return '<div class="'+cls+'" data-hi="'+i+'">'+
+      (histManage?'<span class="hist-ck" aria-hidden="true">'+(picked?'✓':'')+'</span>':'')+
+      '<button type="button" class="hist-pick">'+
+        '<span class="hist-main">'+note+'<span class="hist-bz">'+histEsc((r.p||[]).join(' '))+'<em class="hist-sex">'+g+'</em></span>'+
+        '<span class="hist-date">'+histEsc(r.date)+' '+histEsc(r.time)+'</span></span>'+
+        (histManage?'':'<span class="hist-time">'+histEsc(relTime(r.ts))+'</span>')+
+      '</button>'+
+      (histManage?'':'<button type="button" class="hist-edit" aria-label="改备注" title="改备注">✎</button>'+
+        '<button type="button" class="hist-del" aria-label="删除这条历史排盘" title="删除">×</button>')+
+      '</div>';
+  }).join('');
+  const ed=list.querySelector('.hist-row.editing');
+  if(ed){
+    const r=histList[+ed.dataset.edit],inp=ed.querySelector('.hist-note-in');
+    const commit=()=>histSetNote(r.sig,inp.value);
+    ed.querySelector('.hist-edit-ok').onclick=commit;
+    ed.querySelector('.hist-edit-cancel').onclick=()=>{histEditSig='';renderHistory();};
+    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();commit();}else if(e.key==='Escape'){e.preventDefault();histEditSig='';renderHistory();}};
+    inp.focus();inp.select&&inp.select();
+  }
+  list.querySelectorAll('.hist-row[data-hi]').forEach(el=>{
+    const r=histList[+el.dataset.hi];if(!r)return;
+    if(histManage){
+      el.onclick=()=>{if(histPicked.has(r.sig))histPicked.delete(r.sig);else histPicked.add(r.sig);renderHistory();};
+    }else{
+      el.onclick=e=>{
+        const btn=e.target.closest&&e.target.closest('button');
+        if(btn&&btn.classList.contains('hist-del')){e.stopPropagation();histDelete(r.sig);return;}
+        if(btn&&btn.classList.contains('hist-edit')){e.stopPropagation();histEditSig=r.sig;histManage=false;renderHistory();return;}
+        restoreHistory(r);
+      };
+    }
+  });
+}
+function saveHistory(){
+  const rec=currentRecord();if(!rec)return;
+  const ni=$('histNote');
+  rec.note=ni?String(ni.value||'').trim().slice(0,16):'';
+  histList=histList.filter(x=>x.sig!==rec.sig);
+  histList.unshift(rec);
+  if(histList.length>HIST_MAX)histList.length=HIST_MAX;
+  if(ni)ni.value='';
+  histEditSig='';writeHist();renderHistory();
+}
+function restoreHistory(rec){
+  if(!rec)return;
+  state.gender=rec.gender==='female'?'female':'male';
+  document.querySelectorAll('#chartGender .seg-b').forEach(b=>b.classList.toggle('on',b.dataset.g===state.gender));
+  if(rec.mode==='pillars'){
+    (rec.p||[]).forEach((v,i)=>{const el=$('p'+i);if(el)el.value=v;});
+    const [y,m,d]=(rec.date||'').split('-').map(Number),[hh,mm]=(rec.time||'').split(':').map(Number);
+    if(!y||!m||!d)return;
+    const forced={y,m,d,h:isNaN(hh)?0:hh,min:isNaN(mm)?0:mm};
+    const sb=$('birthSolar');if(sb)sb.checked=false;updateSolarInfos();
+    applyChartModeUI('pillars');
+    compute('pillars',forced);
+  }else{
+    $('birthDate').value=rec.date||'';$('birthTime').value=rec.time||'12:00';
+    $('birthSolar').checked=!!rec.solar;updateSolarInfos();
+    if(rec.solar&&rec.prov)setSolarSelect('birth',rec.prov,rec.city);
+    applyChartModeUI('birth');
+    syncPickers();
+    compute('birth');
+  }
+}
+function initHistory(){
+  histList=readHist();
+  const fold=$('histFold');
+  if(fold)fold.addEventListener('toggle',()=>{if(fold.open)renderHistory();else if(histManage||histEditSig){histManage=false;histPicked.clear();histEditSig='';}});
+  const btn=$('histSave');if(btn)btn.onclick=saveHistory;
+  renderHistory();
+}
 function curLon(pfx){
   return cityLon($(pfx+'Prov').value||'北京市',$(pfx+'City').value||'北京市');
 }
@@ -1208,7 +1446,18 @@ function normPillars(){
   const clean=s=>Array.from(s||'').filter(c=>GAN.includes(c)||ZHI.includes(c)).join('');
   return [0,1,2,3].map(i=>clean($('p'+i).value));
 }
-function compute(mode){
+function syncPillarInputs(ps){
+  if(!ps)return;
+  ps.forEach((p,i)=>{const el=$('p'+i);if(el)el.value=p.gan+p.zhi;});
+}
+function setBirthInputs(b){
+  if(!b)return;
+  const pad=n=>String(n).padStart(2,'0');
+  $('birthDate').value=b.y+'-'+pad(b.m)+'-'+pad(b.d);
+  $('birthTime').value=pad(b.h)+':'+pad(b.min||0);
+  if(typeof syncPickers==='function')syncPickers();
+}
+function compute(mode,forced){
   queueSave();
   let ps,birth,derived=null,solar=null;
   if(mode==='birth'){
@@ -1220,14 +1469,18 @@ function compute(mode){
     birth=on?{y:ts.y,m:ts.m,d:ts.d,h:ts.h,min:ts.min}:{y,m,d,h,min};
     ps=pillarsFromCivil(birth.y,birth.m,birth.d,birth.h,birth.min);
     solar={on,lon,ts,civil:{y,m,d,h,min}};
+    syncPillarInputs(ps);
   }else{
     const raw=normPillars();
     if(raw.some(s=>s.length!==2)){$('timebar').innerHTML='<span class="bad">每柱需填一个天干和一个地支</span>';return;}
     const arr=raw.map(s=>idxFromGZ(GAN.indexOf(s[0]),ZHI.indexOf(s[1])));
     ps=arr.map(pillarFromIdx);
-    derived=deriveDateFromPillars(ps);
+    derived=(forced&&forced.y)?forced:deriveDateFromPillars(ps);
     if(!derived){$('timebar').innerHTML='<span class="bad">未找到匹配公历日期</span>';return;}
     birth=derived;
+    setBirthInputs(birth);
+    const sb=$('birthSolar');
+    if(sb&&sb.checked){sb.checked=false;updateSolarInfos();}
   }
   state.ps=ps;state.birth=birth;state.derived=derived;state.solar=solar;
   const jd=jdCivil(birth.y,birth.m,birth.d,birth.h,birth.min);
@@ -1238,6 +1491,7 @@ function compute(mode){
   $('timebar').innerHTML=timebarHTML(birth,solar,mode);
   updateSolarInfos();
   render();
+  renderHistory();
 }
 function render(){
   renderSummary();renderPillars();renderElements();renderChenggu();renderNatal();
@@ -3772,7 +4026,8 @@ function matchCompute(){
   const empty=['matchOverview','matchPairs','matchElements','matchTrend','matchYears'];
   if(!A||!B){
     $('matchDerived').innerHTML='<span class="bad">请补全两人的生辰或四柱</span>';
-    empty.forEach(id=>$(id).innerHTML='');return;
+    empty.forEach(id=>$(id).innerHTML='');
+    renderMatchHist();return;
   }
   const fmt=P=>P.birth?fmtTime(P.birth):'—';
   $('matchDerived').innerHTML='<span><b>甲</b> '+A.ps.map(p=>p.gan+p.zhi).join(' ')+' · '+fmt(A)+'</span>'+
@@ -3780,6 +4035,7 @@ function matchCompute(){
     (matchState.mode==='birth'?(A.solar.on||B.solar.on?'<span class="ts">真太阳已校准</span>':''):'');
   matchState.A=A;matchState.B=B;
   updateSolarInfos();renderMatch();
+  renderMatchHist();
 }
 function renderMatch(){
   const {A,B}=matchState,{dims,cells}=matchDims(A,B);
@@ -3882,6 +4138,178 @@ function setView(v){
   document.querySelectorAll('.view').forEach(el=>{el.hidden=el.getAttribute('data-view')!==v;});
   document.querySelectorAll('.ov-btn').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
   queueSave();
+}
+/* ── 历史合盘：最近 5 次，手动记下，存 localStorage ── */
+const MHIST_KEY='bazi_match_history_v1',MHIST_MAX=5;
+let matchHistList=[],mHistManage=false,mHistPicked=new Set(),mHistEditSig='';
+function readMatchHist(){
+  try{const a=JSON.parse(localStorage.getItem(MHIST_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x==='object'&&x.a&&x.b&&Array.isArray(x.a.p)&&Array.isArray(x.b.p)).slice(0,MHIST_MAX):[];}catch(e){return [];}
+}
+function writeMatchHist(){try{localStorage.setItem(MHIST_KEY,JSON.stringify(matchHistList));}catch(e){}}
+function currentMatchRecord(){
+  const mode=matchState.mode==='pillars'?'pillars':'birth';
+  const raw=k=>{
+    const pfx='m'+k,gsel=$(mode==='pillars'?'m'+k+'Gender':'m'+k+'BGender');
+    const gender=gsel&&gsel.value==='female'?'female':'male';
+    if(mode==='pillars'){
+      const p=[0,1,2,3].map(i=>{const el=$(pfx+'p'+i);return Array.from((el&&el.value)||'').filter(c=>GAN.includes(c)||ZHI.includes(c)).join('');});
+      if(p.some(x=>x.length!==2))return null;
+      return {gender,p};
+    }
+    const date=($(pfx+'Date')||{}).value||'',time=($(pfx+'Time')||{}).value||'12:00';
+    if(!date)return null;
+    const solar=!!($(pfx+'Solar')||{}).checked;
+    return {gender,date,time,solar,prov:solar?(($(pfx+'Prov')||{}).value||''):'',city:solar?(($(pfx+'City')||{}).value||''):''};
+  };
+  const a=raw('A'),b=raw('B');if(!a||!b)return null;
+  let A,B;try{A=readPerson('A');B=readPerson('B');}catch(e){}
+  if(!A||!B)return null;
+  a.p=A.ps.map(x=>x.gan+x.zhi);b.p=B.ps.map(x=>x.gan+x.zhi);
+  if(mode==='pillars'){
+    const pad=n=>String(n).padStart(2,'0');
+    if(A.birth){a.date=A.birth.y+'-'+pad(A.birth.m)+'-'+pad(A.birth.d);a.time=pad(A.birth.h)+':'+pad(A.birth.min||0);}
+    if(B.birth){b.date=B.birth.y+'-'+pad(B.birth.m)+'-'+pad(B.birth.d);b.time=pad(B.birth.h)+':'+pad(B.birth.min||0);}
+  }
+  const sig=[mode,a.gender,a.p.join(''),b.gender,b.p.join(''),a.date||'',a.time||'',a.solar?1:0,a.prov||'',a.city||'',b.date||'',b.time||'',b.solar?1:0,b.prov||'',b.city||''].join('|');
+  return {sig,ts:Date.now(),mode,a,b};
+}
+function matchHistSaved(rec){return !!rec&&matchHistList.some(x=>x.sig===rec.sig);}
+function updateMatchHistSave(){
+  const btn=$('mHistSave');if(!btn)return;
+  const rec=currentMatchRecord(),on=matchHistSaved(rec);
+  btn.disabled=!rec||on;
+  btn.classList.toggle('on',on);
+  btn.textContent=on?'✓ 已记下':'＋ 记下这次合盘';
+}
+function matchHistDelete(sigs){
+  const set=new Set(Array.isArray(sigs)?sigs:[sigs]);
+  matchHistList=matchHistList.filter(x=>!set.has(x.sig));
+  mHistPicked.forEach(v=>{if(set.has(v))mHistPicked.delete(v);});
+  if(set.has(mHistEditSig))mHistEditSig='';
+  if(!matchHistList.length){mHistManage=false;mHistPicked.clear();}
+  writeMatchHist();renderMatchHist();
+}
+function matchHistSetNote(sig,note){
+  const r=matchHistList.find(x=>x.sig===sig);if(!r)return;
+  r.note=String(note||'').trim().slice(0,16);
+  mHistEditSig='';writeMatchHist();renderMatchHist();
+}
+function renderMatchHist(){
+  const fold=$('mHistFold'),list=$('mHistList'),tools=$('mHistTools');if(!fold||!list)return;
+  updateMatchHistSave();
+  if(!matchHistList.length){fold.hidden=true;list.innerHTML='';if(tools)tools.innerHTML='';mHistManage=false;mHistPicked.clear();mHistEditSig='';return;}
+  fold.hidden=false;
+  $('mHistMeta').textContent=matchHistList.length+' 条';
+  [...mHistPicked].forEach(v=>{if(!matchHistList.some(x=>x.sig===v))mHistPicked.delete(v);});
+  if(mHistEditSig&&!matchHistList.some(x=>x.sig===mHistEditSig))mHistEditSig='';
+  if(tools){
+    if(mHistManage){
+      const all=mHistPicked.size>=matchHistList.length;
+      tools.innerHTML='<button type="button" class="hist-tool" data-act="all">'+(all?'取消全选':'全选')+'</button>'+
+        '<button type="button" class="hist-tool danger" data-act="del"'+(mHistPicked.size?'':' disabled')+'>删除所选'+(mHistPicked.size?'（'+mHistPicked.size+'）':'')+'</button>'+
+        '<button type="button" class="hist-tool danger" data-act="clear">清空</button>'+
+        '<button type="button" class="hist-tool" data-act="done">完成</button>';
+      tools.querySelectorAll('.hist-tool').forEach(btn=>{
+        btn.onclick=()=>{
+          const a=btn.dataset.act;
+          if(a==='all'){if(mHistPicked.size>=matchHistList.length)mHistPicked.clear();else matchHistList.forEach(x=>mHistPicked.add(x.sig));renderMatchHist();}
+          else if(a==='del'){if(mHistPicked.size)matchHistDelete([...mHistPicked]);}
+          else if(a==='clear'){matchHistDelete(matchHistList.map(x=>x.sig));}
+          else if(a==='done'){mHistManage=false;mHistPicked.clear();mHistEditSig='';renderMatchHist();}
+        };
+      });
+    }else{
+      tools.innerHTML='<button type="button" class="hist-tool" data-act="manage">管理</button>';
+      tools.querySelector('.hist-tool').onclick=()=>{mHistManage=true;mHistPicked.clear();mHistEditSig='';renderMatchHist();};
+    }
+  }
+  const cur=currentMatchRecord(),curSig=cur?cur.sig:'';
+  const line=(tag,s)=>'<span class="hist-line"><i class="hist-ab">'+tag+'</i>'+histEsc((s.p||[]).join(' '))+'<em class="hist-sex">'+(s.gender==='female'?'女':'男')+'</em></span>';
+  const infoOf=r=>{
+    const dt=s=>s.date?histEsc(s.date+' '+(s.time||'')):'';
+    const dA=dt(r.a),dB=dt(r.b);
+    const dateLine=dA||dB?((dA||'四柱')+' × '+(dB||'四柱')):'四柱录入';
+    return {dateLine,bz:line('甲',r.a)+line('乙',r.b)};
+  };
+  list.innerHTML=matchHistList.map((r,i)=>{
+    const {dateLine,bz}=infoOf(r),picked=mHistPicked.has(r.sig);
+    const info='<span class="hist-main"><span class="hist-bz hist-bz2">'+bz+'</span><span class="hist-date">'+dateLine+'</span></span>';
+    if(!mHistManage&&mHistEditSig===r.sig){
+      return '<div class="hist-row editing" data-edit="'+i+'">'+info+
+        '<span class="hist-edit-bar"><input type="text" class="hist-note-in" maxlength="16" value="'+histEsc(r.note||'')+'" placeholder="备注 / 名字（最多 16 字）" aria-label="备注名" autocomplete="off">'+
+        '<button type="button" class="hist-edit-ok">保存</button>'+
+        '<button type="button" class="hist-edit-cancel">取消</button></span></div>';
+    }
+    const note=r.note?'<span class="hist-note">'+histEsc(r.note)+'</span>':'';
+    const cls='hist-row'+(mHistManage?(picked?' picked':''):(r.sig===curSig?' on':''));
+    return '<div class="'+cls+'" data-hi="'+i+'">'+
+      (mHistManage?'<span class="hist-ck" aria-hidden="true">'+(picked?'✓':'')+'</span>':'')+
+      '<button type="button" class="hist-pick">'+
+        '<span class="hist-main">'+note+'<span class="hist-bz hist-bz2">'+bz+'</span>'+
+        '<span class="hist-date">'+dateLine+'</span></span>'+
+        (mHistManage?'':'<span class="hist-time">'+histEsc(relTime(r.ts))+'</span>')+
+      '</button>'+
+      (mHistManage?'':'<button type="button" class="hist-edit" aria-label="改备注" title="改备注">✎</button>'+
+        '<button type="button" class="hist-del" aria-label="删除这条历史合盘" title="删除">×</button>')+
+      '</div>';
+  }).join('');
+  const ed=list.querySelector('.hist-row.editing');
+  if(ed){
+    const r=matchHistList[+ed.dataset.edit],inp=ed.querySelector('.hist-note-in');
+    const commit=()=>matchHistSetNote(r.sig,inp.value);
+    ed.querySelector('.hist-edit-ok').onclick=commit;
+    ed.querySelector('.hist-edit-cancel').onclick=()=>{mHistEditSig='';renderMatchHist();};
+    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();commit();}else if(e.key==='Escape'){e.preventDefault();mHistEditSig='';renderMatchHist();}};
+    inp.focus();inp.select&&inp.select();
+  }
+  list.querySelectorAll('.hist-row[data-hi]').forEach(el=>{
+    const r=matchHistList[+el.dataset.hi];if(!r)return;
+    if(mHistManage){
+      el.onclick=()=>{if(mHistPicked.has(r.sig))mHistPicked.delete(r.sig);else mHistPicked.add(r.sig);renderMatchHist();};
+    }else{
+      el.onclick=e=>{
+        const btn=e.target.closest&&e.target.closest('button');
+        if(btn&&btn.classList.contains('hist-del')){e.stopPropagation();matchHistDelete(r.sig);return;}
+        if(btn&&btn.classList.contains('hist-edit')){e.stopPropagation();mHistEditSig=r.sig;mHistManage=false;renderMatchHist();return;}
+        restoreMatchHist(r);
+      };
+    }
+  });
+}
+function saveMatchHist(){
+  const rec=currentMatchRecord();if(!rec)return;
+  const ni=$('mHistNote');
+  rec.note=ni?String(ni.value||'').trim().slice(0,16):'';
+  matchHistList=matchHistList.filter(x=>x.sig!==rec.sig);
+  matchHistList.unshift(rec);
+  if(matchHistList.length>MHIST_MAX)matchHistList.length=MHIST_MAX;
+  if(ni)ni.value='';
+  mHistEditSig='';writeMatchHist();renderMatchHist();
+}
+function restoreMatchHist(rec){
+  if(!rec||!rec.a||!rec.b)return;
+  const mode=rec.mode==='pillars'?'pillars':'birth';
+  ['A','B'].forEach(k=>{
+    const s=rec[k==='A'?'a':'b'],pfx='m'+k;
+    ['m'+k+'Gender','m'+k+'BGender'].forEach(id=>{const el=$(id);if(el)el.value=s.gender==='female'?'female':'male';});
+    if(mode==='pillars'){
+      (s.p||[]).forEach((v,i)=>{const el=$(pfx+'p'+i);if(el)el.value=v;});
+    }else{
+      const de=$(pfx+'Date'),te=$(pfx+'Time'),so=$(pfx+'Solar');
+      if(de)de.value=s.date||'';if(te)te.value=s.time||'12:00';if(so)so.checked=!!s.solar;
+      if(s.solar&&s.prov)setSolarSelect(pfx,s.prov,s.city);
+    }
+  });
+  syncPickers();
+  setMatchMode(mode);
+  renderMatchHist();
+}
+function initMatchHist(){
+  matchHistList=readMatchHist();
+  const fold=$('mHistFold');
+  if(fold)fold.addEventListener('toggle',()=>{if(fold.open)renderMatchHist();else if(mHistManage||mHistEditSig){mHistManage=false;mHistPicked.clear();mHistEditSig='';}});
+  const btn=$('mHistSave');if(btn)btn.onclick=saveMatchHist;
+  renderMatchHist();
 }
 
 const SOLAR_GROUPS=['birth','mA','mB'];
@@ -4078,13 +4506,19 @@ function initSolarUI(){
   $('birthSolar').onchange=()=>{if($('formBirth').style.display!=='none')compute('birth');else updateSolarInfos();};
   ['mASolar','mBSolar'].forEach(id=>$(id).onchange=()=>matchCompute());
 }
-function setChartMode(m){
+function applyChartModeUI(m){
   const p=m==='pillars';
   document.querySelectorAll('#chartModeTabs .seg-b').forEach(x=>x.classList.toggle('on',x.dataset.mode===m));
   $('formBirth').style.display=p?'none':'grid';
   $('formPillars').style.display=p?'grid':'none';
   $('birthSolarBar').style.display=p?'none':'flex';
-  compute(p?'pillars':'birth');
+}
+function setChartMode(m){
+  if(m==='pillars'){syncPillarInputs(state.ps);}
+  else{syncPickers();}
+  applyChartModeUI(m);
+  renderHistory();
+  queueSave();
 }
 function setChartGender(g){
   state.gender=g;
@@ -4853,7 +5287,11 @@ function init(){
   initGlos();
   initLuckUI();
   const saved=restoreState();
-  setChartMode(saved.chartMode==='pillars'?'pillars':'birth');
+  const initMode=saved.chartMode==='pillars'?'pillars':'birth';
+  applyChartModeUI(initMode);
+  compute(initMode);
+  initHistory();
+  initMatchHist();
   setMatchMode(saved.matchMode==='birth'?'birth':'pillars');
   setView(saved.view==='match'?'match':'chart');
   document.addEventListener('input',queueSave,true);
